@@ -79,7 +79,7 @@
     const mv = extra.mv || [];
     const song = item.song || (mv[0] || "");
     const lead = cards.slice().sort((a, b) => (b.rarity || 0) - (a.rarity || 0))[0];
-    const bannerSrc = item.banner || (lead && (lead.img || lead.thumb)) || "";
+    const bannerSrc = item.banner || "";
     const banner = bannerSrc
       ? '<div class="banner"><img alt="" src="' + esc(bannerSrc) + '" data-full="' + esc(lead && lead.img && !item.banner ? lead.img : bannerSrc) + '" referrerpolicy="no-referrer"></div>'
       : '<div class="banner" style="display:flex;align-items:flex-end;padding:14px;color:#6f6458">banner 稍后补充</div>';
