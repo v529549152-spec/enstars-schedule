@@ -91,7 +91,7 @@
       const retry = im.closest("button");
       retry.textContent = "图片加载失败，点击重试";
       retry.style.padding = "15px 8px";
-      retry.onclick = () => { retry.replaceChildren(im); im.src = im.src; };
+      retry.onclick = () => { retry.onclick = null; retry.style.padding = ""; retry.replaceChildren(im); im.src = im.src; };
     }
   }, true);
   function show(item) {
@@ -110,10 +110,11 @@
         ${info.story ? "<p>" + esc(info.story) + "</p>" : ""}
         ${episodes.length ? '<details><summary>章节目录 · ' + episodes.length + ' 话</summary><ol>' + episodes.map(t => "<li>" + esc(t) + "</li>").join("") + "</ol></details>" : ""}
         ${!title && !info.story && !episodes.length ? '<p class="note">暂无可核实的关联剧情。</p>' : ""}
+        ${info.source ? '<a href="' + esc(info.source) + '" target="_blank" rel="noopener noreferrer">国服公告 ↗</a>　' : ""}
         <a href="${esc(search)}" target="_blank" rel="noopener noreferrer">在哔哩哔哩搜索相关剧情 ↗</a></section>`;
       const gallery = cards.map((c, i) => `<div class="mini${c.id >= 90000 ? " wide" : ""}">
         <strong>${esc(c.who)}</strong> <span class="star">${"★".repeat(c.rarity)}</span>
-        <p class="note">${esc(c.title)}</p><div class="faces">${face(c,false,i < 2)}${face(c,true,i < 2)}</div>
+        <p class="note">${esc(c.title)}</p><div class="faces">${face(c,false,i < 6)}${face(c,true,i < 6)}</div>
         ${c.page ? '<a href="https://gamerch.com/ensemble-star-music/' + esc(c.page) + '" target="_blank" rel="noopener noreferrer">卡片资料 ↗</a>' : ""}
         </div>`).join("");
       const time = (label,start,end,tz) => start ? '<p class="note">' + label + '　' + esc(fmt(start,tz)) + (end ? " 至 " + esc(fmt(end,tz)) : " 上线") + '</p>' : "";
@@ -134,12 +135,13 @@
     sheet.scrollTop = 0;
   }
   root.addEventListener("close", () => {
+    if (root.open) return;
     document.body.classList.remove("detail-open");
     sheet.replaceChildren();
   });
   root.addEventListener("click", ev => {
     if (ev.target === root || ev.target.closest(".close")) return root.close();
-    const im = ev.target.closest("[data-zoom]") && ev.target.closest("img");
+    const im = ev.target.closest("img[data-zoom]");
     const image = im || ev.target.closest("button[data-zoom]")?.querySelector("img");
     if (!image?.naturalWidth) return;
     const big = zoom.querySelector("img");

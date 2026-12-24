@@ -184,10 +184,10 @@
       日服时间与 banner 主要来自あんスタMusic攻略 wiki（Gamerch）各年活动/招募一览，并与 <a href="https://data.ensemble.moe/ja/events.json">data.ensemble.moe</a> 的多服时间表核对。已记录的国服时间来自该数据表；2026 年春季之后尚未写入数据表的国服窗口，按灰机百科 EventSummary2 的通用算法补了预测，并单独标出。角色卡和章节目录参考 <a href="https://gamerch.com/ensemble-star-music/957030">Gamerch</a>、<a href="https://data.ensemble.moe/ja/cards.json">Ensemble.moe</a> 和 Enstars.link。剧情简介参考日服公告及<a href="https://www.taptap.cn/app/183321/topic?type=official">国服公告</a>，未收录逐章正文。本页为粉丝对照工具，图素版权归 Happy Elements 所有。
     同一档期因日文名多写了「スカウト！」而被拆成两条的，已合并到带图的那一条。</footer>
   </div>
-<script src="data.js?v=20261224-cards3"></script>
-<script src="details.js?v=20261224-cards3"></script>
+<script src="data.js?v=20261224-cards4"></script>
+<script src="details.js?v=20261224-cards4"></script>
 <script src="lan.js"></script>
-<script src="detail-ui.js?v=20261224-cards3"></script>
+<script src="detail-ui.js?v=20261224-cards4"></script>
 <script>
 const TYPE = {
   song: "箱活", tour: "巡演", megatour: "特别巡演", shuffle: "洗牌", special: "特别活动",
@@ -306,7 +306,7 @@ function visible() {
   return rows;
 }
 function pill(cls, text) { return '<span class="pill ' + cls + '">' + text + "</span>"; }
-function card(item) {
+function card(item, index) {
   const jpPhase = phaseOf(item.jpStart, item.jpEnd);
   const cnPhase = phaseOf(item.cnStart, item.cnEnd);
   const phaseLabel = { live: "进行中", soon: "未开始", done: "已结束", none: "" };
@@ -322,7 +322,7 @@ function card(item) {
   const isCN = item.subtype === "cnonly";
   const strip = !item.banner && !isCN && cards.length > 0;
   const coverClass = strip ? " faces-strip" : isCN ? " cn-art" : "";
-  const picture = (src, name, fallback) => '<img loading="lazy" decoding="async" alt="' + escapeHtml(name) + '" src="' + escapeHtml(src) + '" data-backup="' + escapeHtml(fallback || "") + '" referrerpolicy="no-referrer">';
+  const picture = (src, name, fallback) => '<img loading="' + (index < 6 ? 'eager' : 'lazy') + '" decoding="async" alt="' + escapeHtml(name) + '" src="' + escapeHtml(src) + '" data-backup="' + escapeHtml(fallback || "") + '" referrerpolicy="no-referrer">';
   const img = strip
     ? cards.slice(0,3).map(c => picture(c.bloomThumb || c.bloom, c.who, c.img)).join("")
     : picture(item.cover || item.banner, item.name, cards[0]?.img);
@@ -332,7 +332,7 @@ function card(item) {
   const cast = castNames.length ? '<p class="cast">' + escapeHtml(castNames.join(" · ")) + "</p>" : "";
   const dateBlock = (type, label, start, end, zone) => '<div class="time ' + type + '"><div class="who">' + label + '</div><p>' + fmt(start, zone) + (end ? '<br>至 ' + fmt(end, zone) : '') + '</p></div>';
   const times = (isCN ? "" : dateBlock("jp","日服 JST",item.jpStart,item.jpEnd,"Asia/Tokyo")) + dateBlock("cn","国服 CST",item.cnStart,item.cnEnd,"Asia/Shanghai");
-  return '<article tabindex="0" role="button" data-id="' + escapeHtml(item.id) + '"><div class="banner' + coverClass + '">' + img + '<div class="ph">' + escapeHtml(item.name) + '</div></div><div class="body"><div class="meta">' + badges + '</div><h2>' + escapeHtml(item.name) + "</h2>" + cnName + song + cast + '<div class="times"' + (isCN ? ' style="grid-template-columns:1fr"' : '') + '>' + times + '</div><div class="lag">' + lagText(item) + (jpPhase !== "none" ? " · 日服" + phaseLabel[jpPhase] : "") + (cnPhase !== "none" ? " · 国服" + phaseLabel[cnPhase] : "") + "</div></div></article>";
+  return '<article tabindex="0" role="button" data-id="' + escapeHtml(item.id) + '"><div class="banner' + coverClass + '">' + img + '<div class="ph">' + escapeHtml(item.name) + '</div></div><div class="body"><div class="meta">' + badges + '</div><h2>' + escapeHtml(item.name) + "</h2>" + cnName + song + cast + '<div class="times"' + (isCN ? ' style="grid-template-columns:1fr"' : '') + '>' + times + '</div><div class="lag">' + lagText(item) + (jpPhase !== "none" ? " · 日服" + phaseLabel[jpPhase] : "") + (cnPhase !== "none" ? (isCN ? "国服" : " · 国服") + phaseLabel[cnPhase] : "") + "</div></div></article>";
 }
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
