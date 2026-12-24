@@ -144,7 +144,7 @@
         </div>`).join("");
       const time = (label,start,end,tz) => start ? '<p class="note">' + label + '　' + esc(fmt(start,tz)) + (end ? " 至 " + esc(fmt(end,tz)) : " 上线") + '</p>' : "";
       const songs = [...new Set([item.song,...(info.mv || [])].filter(Boolean))];
-      sheet.innerHTML = `<div class="toolbar"><span>${esc(item.anniversary ? item.anniversary + "限定卡池" : TYPE[item.subtype] || item.subtype)}${item.cnTheme ? " · " + esc(item.cnTheme) : ""}${total ? " · " + total + " 张角色卡" : ""}</span><button class="close" type="button" id="detail-close">关闭</button></div>
+      sheet.innerHTML = `<div class="toolbar"><span>${esc(item.anniversary ? item.anniversary + "限定卡池" : item.filterLabel || TYPE[item.subtype] || item.subtype)}${item.cnTheme ? " · " + esc(item.cnTheme) : ""}${total ? " · " + total + " 张角色卡" : ""}</span><button class="close" type="button" id="detail-close">关闭</button></div>
         <h3 id="detail-title">${esc(item.name)}</h3>
         ${item.cnName && item.cnName !== item.name ? '<p class="translation">' + esc(item.cnName) + "</p>" : ""}
         ${companion ? jump(companion,item.shuffleEvent ? "查看洗牌活动" : "查看另一篇") : ""}

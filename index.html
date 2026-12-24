@@ -152,9 +152,40 @@
     .bar { padding-top: 8px; }
     button.chip, select.chip { flex: 0 0 auto; }
   }
+
+  .guide,.people-head { display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px;margin:12px 0 10px; }
+  .guide strong {color:var(--cn);white-space:nowrap}
+  #picks[hidden],.row[hidden],#people-options [hidden]{display:none}
+  #branches[hidden]{display:none}
+  #branches:not(:empty){margin:10px 0 0;background:#fffaf3;border:1px solid var(--line);border-left:3px solid var(--cn);border-radius:12px;padding:12px}
+  #branches .row + .row{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+  #branches + .row {margin-top:10px}
+  .filter-label{color:var(--muted);font-size:13px;font-weight:600;min-width:3em}
+  #branches .filter-label{color:var(--cn);min-width:4em}
+  .chip small{font:inherit;font-size:11px;margin-left:5px;opacity:.8;font-variant-numeric:tabular-nums}
+  button.chip.on[data-parent],#branches .chip.on,#people .chip.on,#picks .chip,#chara.on,#people-done{background:var(--cn);border-color:var(--cn);color:white}
+  #reset,#clear-people{color:var(--cn);background:transparent}
+  .chip:focus-visible{outline:2px solid var(--cn);outline-offset:2px}
+  #people{width:min(660px,calc(100% - 24px));padding:18px;border:1px solid var(--line);border-radius:20px;color:var(--ink);background:var(--card);max-height:85dvh;overflow:hidden}
+  #people[open]{display:flex;flex-direction:column}
+  #people::backdrop{background:#241b1570}
+  #people-title{font-size:18px;color:var(--ink)}
+  #people .people-head:first-child{margin-top:0}
+  #people input{flex:none;width:100%}
+  #people-options{overflow:auto;overscroll-behavior:contain}
+  #people-options section{border-top:1px solid var(--line);padding:10px 0}
+  #people-options .team{font-weight:650}
+  body:has(#people[open]){overflow:hidden}
+  .banner.cn-art.five{overflow:hidden;background:linear-gradient(135deg,#efe4d4,#f7f1e8 40%,#e7efe9)}
+  .banner.cn-art.five img{object-fit:contain}
+  .banner.cn-art.five .masked{width:100%;height:auto;object-fit:initial;object-position:top;top:0}
+  @media(max-width:720px){.guide{font-size:12px}.row{gap:6px}#branches{padding:9px}#branches .filter-label{width:100%}.chip,button.chip{padding:7px 10px}#people{padding:14px}}
 </style>
 </head>
 <body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="portrait-hiyori" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" transform="scale(0.001190476190,0.000238095238)" d="M0 116 Q12 96 53 96 Q124 99 180 161 Q199 126 208 131 Q214 136 204 137 Q197 140 183 165 Q204 196 192 225 Q163 314 147 347 Q180 343 179 363 L179 417 L198 417 Q211 416 212 429 Q224 426 223 435 Q230 425 237 436 L237 444 Q250 439 246 451 Q249 426 259 423 Q254 400 282 385 L282 370 Q258 394 243 376 Q256 386 265 367 L266 350 Q247 346 235 326 Q226 310 231 288 Q227 272 228 256 Q206 291 217 310 Q189 277 230 216 Q244 176 256 157 Q201 179 213 228 Q194 183 222 170 L260 149 Q268 109 313 72 Q292 35 355 12 Q411 -6 424 20 Q449 20 496 39 Q567 32 580 4 Q571 36 528 48 Q589 49 603 94 Q639 114 646 74 Q653 119 613 129 Q663 158 669 125 Q670 150 644 156 Q679 175 679 217 Q681 240 657 237 Q685 222 638 186 Q667 221 640 265 Q645 290 675 282 Q658 303 642 296 Q650 316 651 328 L676 326 L689 319 L700 326 L719 327 L732 344 L731 351 Q754 350 770 397 Q790 411 794 427 L807 414 L821 420 L810 432 L796 430 Q807 448 802 472 L810 480 L840 496 L840 560 H0Z
+ M216 477 L209 471 Q220 466 217 458 L226 450 L236 459 L243 458 L240 469 Z M615 338 L629 310 Q641 314 649 330 L633 334Z"/></clipPath><clipPath id="portrait-eichi" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" transform="scale(0.001190476190,0.000233372229)" d="M0 397 Q29 384 99 401 L103 373 Q112 359 181 407 L197 394 L209 397 L262 375 L269 361 Q236 376 204 375 Q245 368 246 328 Q222 345 190 343 Q210 340 213 333 L204 337 Q225 315 231 304 Q215 310 203 311 L203 320 L201 311 Q188 313 185 307 Q169 315 150 307 Q173 297 213 260 L216 254 Q173 272 97 241 L102 238 Q37 231 29 203 Q99 222 231 163 L165 152 Q173 146 227 141 Q230 110 241 81 L115 0 H144 Q175 7 211 23 L200 12 Q222 7 279 33 L298 22 L281 0 H320 L331 8 Q353 1 395 7 L394 2 L405 11 Q480 25 520 91 L612 0 H633 Q632 20 609 59 L676 31 Q675 54 590 96 Q584 111 555 147 Q627 128 682 106 Q679 129 602 172 L658 168 Q640 188 602 205 L606 230 L638 245 Q626 254 593 250 Q601 284 650 292 Q632 300 594 288 Q605 303 646 319 Q637 327 606 326 L605 363 Q653 343 720 342 Q715 356 672 379 L701 395 L708 387 L759 420 L762 435 Q785 440 838 425 L838 404 L840 403 V550 H0Z
+ M247 88 L267 107 L259 137 L234 140 Q235 116 247 88Z M273 112 L290 127 L266 134Z M286 34 L301 26 L311 42 L305 46Z M339 13 Q360 7 391 12 Q367 13 349 18 Z M354 22 Q380 15 396 19 L398 66Z M423 23 Q443 34 453 51 L440 77 L434 76Z M461 56 L469 95 L488 105 Q482 85 461 56Z M441 26 Q481 48 500 106 L515 95 Q487 47 441 26 Z"/></clipPath></defs></svg>
   <div class="wrap">
     <header>
       <p class="kicker">Ensemble Stars!! Music</p>
@@ -162,8 +193,8 @@
       <p class="lead">收录偶像梦幻祭2的活动与卡池，包括周年限定和国服原创内容。日服时间为日本时间，国服时间为北京时间。标成「预测」的国服日期根据相邻场次和配套招募推算，运营改期时可能不准。「官方公告」表示能从官方发布的公告中核实起止时间。「微博核对」来自更早整理的官方微博公告。「已核对上线日」只显示有记录的国服日期。「国服待公告」表示尚未找到国服排期。</p>
       <p class="lan" id="lan"></p>
       <div class="stats" id="stats"></div>
-    <p id="shuffle-note" class="lead" hidden>每期洗牌汇总活动奖励和配套招募。点开可分别查看卡面、故事与获取时间。年份跟随上方选择的日服或国服时间。</p>
-    <p id="anniversary-note" class="lead" hidden>这里收录日服周年招募及其国服排期。国服原创周年池请在「国服限定」中查看。</p>
+    <p id="shuffle-note" class="lead" hidden>每期洗牌汇总活动奖励和配套招募。点开可分别查看卡面、故事与获取时间。筛选年份以所选服务器的时间为准。</p>
+    <p id="anniversary-note" class="lead" hidden>这里收录日服周年招募及其国服排期。国服周年池请在「国服原创」下选择「周年卡池」。</p>
     </header>
     <div class="bar" id="bar">
       <div class="row">
@@ -172,13 +203,24 @@
         <button class="chip" data-sort="cn">按国服时间</button>
         <button class="chip on" data-order="desc">时间倒序</button>
         <button class="chip" data-order="asc">时间正序</button>
-        <select id="chara" class="chip" aria-label="按角色筛选"></select>
+        <button type="button" class="chip" id="chara" aria-haspopup="dialog" aria-controls="people">偶像与组合 ▾</button>
+        <button type="button" class="chip" id="reset">清空筛选</button>
       </div>
+      <div class="guide"><span>同类可多选，选中任一项即可。点击带箭头的分类展开子类。</span><strong id="result" aria-live="polite"></strong></div>
+      <div id="picks" class="row" hidden></div>
       <div class="row" id="types"></div>
+      <div id="branches"></div>
       <div class="row scroll" id="stars"></div>
       <div class="row" id="years"></div>
       <div class="row" id="states"></div>
     </div>
+    <dialog id="people" aria-labelledby="people-title">
+      <div class="people-head"><strong id="people-title">偶像与组合</strong><button class="chip" id="people-done" type="button">完成</button></div>
+      <input id="find-idol" type="search" aria-label="查找偶像或组合" placeholder="查找偶像或组合" autocomplete="off">
+      <div class="people-head"><span id="pick-count"></span><button class="chip" type="button" id="clear-people">清空选择</button></div>
+      <div id="people-options"></div>
+      <p id="no-person" hidden>没有匹配的偶像或组合。</p>
+    </dialog>
     <main>
       <div class="grid" id="grid"></div>
       <div class="empty" id="empty" hidden>没有符合条件的档期。</div>
@@ -187,34 +229,22 @@
       日服时间与 banner 主要来自あんスタMusic攻略 wiki（Gamerch）各年活动/招募一览，并与 <a href="https://data.ensemble.moe/ja/events.json">data.ensemble.moe</a> 的多服时间表核对。国服日期也参考了国服公告和<a href="https://moegirl.uk/index.php?title=偶像梦幻祭/历届活动形式&amp;variant=zh">历届活动记录</a>。缺少正式日程的部分国服档期，按灰机百科 EventSummary2 的通用算法补了预测，并单独标出。角色卡和章节目录参考 <a href="https://gamerch.com/ensemble-star-music/957030">Gamerch</a>、<a href="https://data.ensemble.moe/ja/cards.json">Ensemble.moe</a> 和 Enstars.link。剧情简介参考日服公告及<a href="https://www.taptap.cn/app/183321/topic?type=official">国服公告</a>，未收录逐章正文。本页为粉丝对照工具，图素版权归 Happy Elements 所有。
     同一档期因日文名多写了「スカウト！」而被拆成两条的，已合并到带图的那一条。</footer>
   </div>
-<script src="data.js?v=20261224-events9"></script>
-<script src="details.js?v=20261224-events9"></script>
+<script src="data.js?v=20261224-groups1"></script>
+<script src="details.js?v=20261224-groups1"></script>
 <script src="lan.js"></script>
-<script src="detail-ui.js?v=20261224-events9"></script>
+<script src="detail-ui.js?v=20261224-groups1"></script>
 <script>
 const TYPE = {
   song: "箱活", tour: "巡演", megatour: "特别巡演", shuffle: "洗牌", festival: "纪念音乐节", fusion: "FUSION LIVE", campaign: "主题活动", special: "大型企划",
   spotlight: "特别通告", merge: "合并活动", personal: "个人卡池",
-  bonus: "加成卡池", anniv: "纪念卡池", original: "原创卡池", other: "其他卡池", cnonly: "国服限定"
+  bonus: "加成卡池", anniv: "纪念卡池", original: "原创卡池", other: "其他卡池", cnonly: "国服原创"
 };
+const GROUPS = window.FILTER_GROUPS;
 const FILTERS = [
-  ["all", "全部"],
-  ["event", "全部活动"],
-  ["song", "箱活"],
-  ["tour", "巡演"],
-  ["megatour", "特别巡演"],
-  ["shuffle", "洗牌"],
-  ["shuffleScout", "洗牌招募"],
-  ["festival", "纪念音乐节"],
-  ["fusion", "FUSION LIVE"],
-  ["spotlight", "特别通告"],
-  ["campaign", "联动与主题活动"],
-  ["special", "大型企划"],
-  ["anniversary", "周年限定卡池"],
-  ["personal", "个人卡池"],
-  ["cnonly", "国服限定"],
-  ["bonus", "加成卡池"],
-  ["anniv", "纪念卡池"]
+  ["all","全部"], ["event","全部活动"], ["song","箱活"], ["tour","巡演"],
+  ["megatour","特别巡演"], ["shuffle","洗牌"], ["cnonly","国服原创"],
+  ["fusion","FUSION LIVE"], ["special","大型企划"], ["anniversary","周年限定卡池"],
+  ["personal","个人卡池"], ["bonus","加成卡池"], ["anniv","纪念卡池"]
 ];
 const STATES = [
   ["all", "全部状态"],
@@ -233,7 +263,18 @@ const STARS = [
 const data = (window.SCHEDULE || []).filter(x => x && x.name && (x.jpStart || x.cnStart));
 const CHAR = {};
 (window.CHARACTERS || []).forEach(c => { CHAR[c.id] = c; });
-const state = { q: "", type: "all", year: "all", phase: "all", sort: "jp", order: "desc", chara: "all", star: "all" };
+const byId = id => document.getElementById(id);
+const state = {q:"", sort:"jp", order:"desc"};
+const multi = ["type","star","year","phase","chara",...Object.keys(GROUPS)];
+for (const key of multi) state[key] = new Set();
+const parentOf = new Map(Object.entries(GROUPS).flatMap(([id,[,children]]) =>
+  Object.keys(children).map(sub => [sub,id])));
+const counts = new Map();
+for (const item of data) {
+  for (const id of [item.filterGroup,item.filterSub]) {
+    if (id) counts.set(id,(counts.get(id) || 0)+1);
+  }
+}
 
 function when(iso) {
   if (!iso) return null;
@@ -269,17 +310,29 @@ function lagText(item) {
   return "国服较日服晚 " + days + " 天";
 }
 function matchType(item) {
-  if (state.type === "all") return true;
-  if (state.type === "event") return item.bucket === "ev";
-  if (state.type === "shuffleScout") return !!item.shuffleEvent;
-  if (item.eventGroup === state.type) return true;
-  if (state.type === "anniversary") return item.subtype === "anniv" && !!item.anniversary;
-  if (state.type === "anniv") return !item.anniversary && ["anniv", "original", "other"].includes(item.subtype);
-  return item.subtype === state.type;
+  if (!state.type.size) return true;
+  for (const type of state.type) {
+    if (GROUPS[type]) {
+      if (item.filterGroup === type && (!state[type].size || state[type].has(item.filterSub))) return true;
+    } else if (type === "event") {
+      if (item.bucket === "ev") return true;
+    } else if (type === "anniversary") {
+      if (item.subtype === "anniv" && item.anniversary) return true;
+    } else if (type === "anniv") {
+      if (!item.anniversary && ["anniv","original","other"].includes(item.subtype)) return true;
+    } else if (item.subtype === type) return true;
+  }
+  return false;
 }
 function matchPhase(item) {
-  if (state.phase === "all") return true;
-  return phaseOf(item.jpStart, item.jpEnd) === state.phase || phaseOf(item.cnStart, item.cnEnd) === state.phase;
+  return !state.phase.size || state.phase.has(phaseOf(item.jpStart,item.jpEnd)) ||
+    state.phase.has(phaseOf(item.cnStart,item.cnEnd));
+}
+function matchCard(c) {
+  if (state.star.size && !state.star.has(String(c.rarity))) return false;
+  if (!state.chara.size || state.chara.has(String(c.cid))) return true;
+  const idol = CHAR[c.cid];
+  return idol && [idol.unit,...(idol.groups || [])].some(unit => state.chara.has("unit:" + unit));
 }
 function scheduleDate(item) {
   return (state.sort === "cn" ? item.cnStart || item.jpStart : item.jpStart || item.cnStart) || "";
@@ -288,21 +341,15 @@ function visible() {
   const q = state.q.trim().toLowerCase();
   let rows = data.filter(item => {
     if (!matchType(item) || !matchPhase(item)) return false;
-    if (state.year !== "all" && !scheduleDate(item).startsWith(state.year)) return false;
+    if (state.year.size && !state.year.has(scheduleDate(item).slice(0,4))) return false;
     const detail = window.DETAILS?.[item.id];
     const paired = window.DETAILS?.[item.shuffleScout];
     const cards = [...(detail?.cards || []), ...(paired?.cards || [])];
     if (!cards.length && detail?.activityImage) {
       for (const cid of item.chars || []) cards.push({cid, who: CHAR[cid]?.name});
     }
-    const matches = cards.filter(c => {
-      if (state.star !== "all" && c.rarity !== Number(state.star)) return false;
-      if (state.chara === "all") return true;
-      if (!state.chara.startsWith("unit:")) return String(c.cid) === state.chara;
-      const idol = CHAR[c.cid], unit = state.chara.slice(5);
-      return idol && (idol.unit === unit || idol.groups?.includes(unit));
-    });
-    if ((state.star !== "all" || state.chara !== "all") && !matches.length) return false;
+    const matches = cards.filter(matchCard);
+    if ((state.star.size || state.chara.size) && !matches.length) return false;
     if (!q) return true;
     const labels = [item.name, item.cnName, item.song, detail?.storyTitle, item.anniversary, item.cnTheme,
       item.anniversary && "周年限定卡池", item.subtype === "cnonly" && "国限 国服限定",
@@ -329,12 +376,9 @@ function card(item, index) {
   const jpPhase = phaseOf(item.jpStart, item.jpEnd);
   const cnPhase = phaseOf(item.cnStart, item.cnEnd);
   const phaseLabel = { live: "进行中", soon: "未开始", done: "已结束", none: "" };
-  let badges = pill("", item.anniversary ? item.anniversary + "限定卡池" : TYPE[item.subtype] || item.subtype);
+  let badges = pill("", item.anniversary ? item.anniversary + "限定卡池" : escapeHtml(item.filterLabel || TYPE[item.subtype] || item.subtype));
   if (item.shuffleUnit) badges += pill("", escapeHtml(item.shuffleUnit));
-  if (item.shuffleEvent) badges += pill("", "洗牌招募");
-  if (item.eventGroup === "spotlight" && item.subtype !== "spotlight") badges += pill("", "特别通告");
   if (item.cnTheme) badges += pill("", escapeHtml(item.cnTheme));
-  if (item.cnActivity && item.subtype === "cnonly") badges += pill("", "活动");
   if (jpPhase === "live" || cnPhase === "live") badges += pill("live", "有服进行中");
   if (item.stars && item.stars.length) badges += pill("", item.stars.map(n => n + "★").join(" "));
   if (item.cnSource === "predicted") badges += pill("pred", "国服预测");
@@ -347,10 +391,11 @@ function card(item, index) {
   const cards = extra?.cards || [];
   const isCN = item.subtype === "cnonly" || item.cnScheduleOnly;
   const strip = !item.banner && !isCN && !item.cnActivity && cards.length > 0;
-  const coverClass = strip ? " faces-strip" : item.poster ? " cn-art poster" : isCN || item.cnActivity ? " cn-art" : "";
+  const coverClass = item.filterGroup === "cnonly" && item.stars.includes(5) ? " cn-art five" : strip ? " faces-strip" : item.poster ? " cn-art poster" : isCN || item.cnActivity ? " cn-art" : "";
   const picture = (src, name, fallback) => '<img loading="' + (index < 6 ? 'eager' : 'lazy') + '" decoding="async" alt="' + escapeHtml(name) + '" src="' + escapeHtml(src) + '" data-backup="' + escapeHtml(fallback || "") + '" referrerpolicy="no-referrer">';
   const img = strip
     ? cards.slice(0,3).map(c => picture(c.bloomThumb || c.bloom, c.who, c.img)).join("")
+    : item.cutout ? picture(item.cover, cards[0] ? cards[0].who + " · " + cards[0].title : item.name).replace("<img ", '<img class="masked" style="clip-path:url(#portrait-' + item.cutout + ')" ')
     : picture(item.cover || item.banner, item.name, cards[0]?.img);
   const song = item.song ? '<p class="song">歌曲 ' + escapeHtml(item.song) + "</p>" : "";
   const cnName = item.cnName && item.cnName !== item.name ? '<p class="cn-name">' + escapeHtml(item.cnName) + "</p>" : "";
@@ -369,8 +414,10 @@ function escapeHtml(s) {
 }
 function render() {
   const rows = visible();
-  document.getElementById("shuffle-note").hidden = !["shuffle", "shuffleScout"].includes(state.type);
-  document.getElementById("anniversary-note").hidden = state.type !== "anniversary";
+  byId("result").textContent = "显示 " + rows.length + " 条";
+  syncControls();
+  document.getElementById("shuffle-note").hidden = !state.type.has("shuffle");
+  document.getElementById("anniversary-note").hidden = !state.type.has("anniversary");
   document.getElementById("grid").innerHTML = rows.map(card).join("");
   document.getElementById("empty").hidden = rows.length !== 0;
   const liveJp = data.filter(x => phaseOf(x.jpStart, x.jpEnd) === "live").length;
@@ -385,10 +432,144 @@ function render() {
     "<span class='stat'>此刻国服进行中 <b>" + liveCn + "</b></span>" +
     "<span class='stat'>当前显示 <b>" + rows.length + "</b></span>";
 }
-function buttonRow(host, items, key) {
-  host.innerHTML = items.map(([id, label]) =>
-    '<button class="chip' + (state[key] === id ? " on" : "") + '" data-key="' + key + '" data-id="' + id + '">' + label + "</button>"
-  ).join("");
+const labels = new Map();
+function buttonRow(host, items, key, heading) {
+  host.setAttribute("role","group");
+  host.setAttribute("aria-label",heading);
+  host.innerHTML = '<span class="filter-label">' + escapeHtml(heading) + '</span>' +
+    items.map(([id,label]) => {
+      const parent = key === "type" && GROUPS[id];
+      const count = counts.get(id);
+      return '<button type="button" class="chip" data-key="' + key + '" data-id="' + escapeHtml(id) + '"' +
+        (parent ? ' data-parent aria-controls="sub-' + id + '"' : '') + '>' + escapeHtml(label) +
+        (count ? '<small>' + count + '</small>' : '') + (parent ? ' <span aria-hidden="true">▾</span>' : '') + '</button>';
+    }).join("");
+}
+function toggleChoice(key,id) {
+  const choices = state[key];
+  if (id === "all") choices.clear();
+  else if (choices.has(id)) choices.delete(id);
+  else {
+    if (key === "type") {
+      if (id === "event") choices.clear();
+      else choices.delete("event");
+    }
+    choices.add(id);
+  }
+  if (key === "type") {
+    for (const parent of Object.keys(GROUPS)) if (!choices.has(parent)) state[parent].clear();
+  }
+}
+function syncControls() {
+  for (const [parent] of Object.entries(GROUPS)) byId("sub-"+parent).hidden = !state.type.has(parent);
+  byId("branches").hidden = !Object.keys(GROUPS).some(k => state.type.has(k));
+  for (const btn of document.querySelectorAll("button[data-key]")) {
+    const {key,id}=btn.dataset, set=state[key];
+    const on=id === "all" ? !set.size : set.has(id);
+    btn.classList.toggle("on",on);
+    btn.setAttribute("aria-pressed",String(on));
+    if (btn.hasAttribute("data-parent")) {
+      btn.setAttribute("aria-expanded",String(on));
+      btn.querySelector("span").textContent=on ? "▴":"▾";
+    }
+  }
+  for (const key of ["sort","order"]) {
+    for (const btn of document.querySelectorAll("[data-"+key+"]")) {
+      const on=btn.dataset[key]===state[key];
+      btn.classList.toggle("on",on);
+      btn.setAttribute("aria-pressed",String(on));
+    }
+  }
+  const n = state.chara.size;
+  byId("pick-count").textContent = n ? "已选 " + n + " 项" : "全部偶像";
+  byId("chara").textContent = n ? "偶像与组合 ("+n+") ▾" : "偶像与组合 ▾";
+  byId("chara").classList.toggle("on",!!n);
+  byId("picks").hidden=!n;
+  byId("picks").innerHTML = Array.from(state.chara,id =>
+    '<button type="button" class="chip" data-remove="' + escapeHtml(id) + '" aria-label="移除' +
+    escapeHtml(labels.get(id)) + '">' + escapeHtml(labels.get(id)) + ' ×</button>').join("");
+}
+function buildPeople() {
+  const units=new Map();
+  for (const c of window.CHARACTERS) {
+    labels.set(String(c.id), c.cnFull ? c.name+" · "+c.cnFull : c.name);
+    for (const unit of [c.unit,...(c.groups||[])]) {
+      if (!units.has(unit)) units.set(unit,[]);
+      units.get(unit).push(String(c.id));
+    }
+  }
+  const option=(id,team=false)=>'<button type="button" class="chip'+(team?' team':'')+
+    '" data-key="chara" data-id="'+escapeHtml(id)+'">'+escapeHtml(labels.get(id))+'</button>';
+  byId("people-options").innerHTML=Array.from(units,([unit,ids])=>{
+    const id="unit:"+unit;
+    labels.set(id,(unit==="Double Face"?"Double Face（DF）":unit)+" 全员");
+    return '<section class="row" aria-label="'+escapeHtml(unit)+'">'+option(id,true)+ids.map(c=>option(c)).join("")+'</section>';
+  }).join("");
+  function findPeople() {
+    const q=byId("find-idol").value.trim().toLowerCase().replace(/\s/g,"");
+    let any=false;
+    for (const section of byId("people-options").children) {
+      const hits=btn=>btn.textContent.toLowerCase().replace(/\s/g,"").includes(q);
+      const team=hits(section.firstElementChild);
+      let shown=team;
+      for(const btn of section.querySelectorAll("button:not(.team)")){
+        btn.hidden=!team && !hits(btn);
+        if (!btn.hidden) shown=true;
+      }
+      section.hidden=!shown;
+      any ||= shown;
+    }
+    byId("no-person").hidden=any;
+  }
+  byId("find-idol").oninput=findPeople;
+  byId("chara").onclick=()=>{
+    byId("find-idol").value="";
+    findPeople();
+    byId("people").showModal();
+    byId("find-idol").focus();
+  };
+  byId("people-done").onclick=()=>byId("people").close();
+  byId("clear-people").onclick=()=>{state.chara.clear();render();saveFilters()};
+  byId("people").addEventListener("click",ev=>{
+    if (ev.target!==byId("people")) return;
+    const r=ev.target.getBoundingClientRect();
+    if (ev.clientX<r.left || ev.clientX>r.right || ev.clientY<r.top || ev.clientY>r.bottom) ev.target.close();
+  });
+}
+function loadFilters(years) {
+  const params=new URLSearchParams(location.search);
+  const ids=k=>params.getAll(k).flatMap(v=>v.split(",")).filter(Boolean);
+  const chooseSub=id=>{
+    const parent=parentOf.get(id);
+    if (parent) {state.type.add(parent);state[parent].add(id)}
+  };
+  for(const id of ids("type")){
+    if(id==="campaign") ["cnEvent","cnCollab"].forEach(chooseSub);
+    else if(parentOf.has(id)) chooseSub(id);
+    else if(id!=="all" && FILTERS.some(([key])=>key===id))state.type.add(id);
+  }
+  ids("sub").forEach(chooseSub);
+  if (state.type.size>1) state.type.delete("event");
+  for (const [key,allowed] of [["year",years],["star",STARS.map(x=>x[0])],["phase",STATES.map(x=>x[0])],["chara",Array.from(labels.keys())]]) {
+    for(const id of ids(key))if (id!=="all" && allowed.includes(id))state[key].add(id);
+  }
+  if(params.get("sort")==="cn")state.sort="cn";
+  if(params.get("order")==="asc")state.order="asc";
+  state.q=byId("q").value=params.get("q")||"";
+}
+function saveFilters() {
+  const url = new URL(location.href);
+  const values = {
+    type:[...state.type], sub:Object.keys(GROUPS).flatMap(k=>Array.from(state[k])),
+    year:[...state.year],star:[...state.star],phase:[...state.phase],chara:[...state.chara],
+    sort:state.sort==="jp"?[]:[state.sort],order:state.order==="desc"?[]:[state.order],q:state.q?[state.q]:[]
+  };
+  for (const [key,valuesForKey] of Object.entries(values)) {
+    url.searchParams.delete(key);
+    if(valuesForKey.length)url.searchParams.set(key,valuesForKey.join(","));
+  }
+  url.searchParams.delete("entry");
+  if (location.protocol.startsWith("http")) history.replaceState(null,"",url);
 }
 function setup() {
   document.getElementById("grid").addEventListener("error", ev => {
@@ -400,57 +581,35 @@ function setup() {
     } else im.remove();
   }, true);
   const years = Array.from(new Set(data.flatMap(x => [x.jpStart, x.cnStart].filter(Boolean).map(t => t.slice(0,4))))).sort();
-  const params = new URLSearchParams(location.search);
-  const requested = params.get("type");
-  if (params.get("sort") === "cn") {
-    state.sort = "cn";
-    document.querySelectorAll("[data-sort]").forEach(el => el.classList.toggle("on", el.dataset.sort === state.sort));
+  buttonRow(byId("types"),FILTERS,"type","分类");
+  for(const [parent,[title,subs]] of Object.entries(GROUPS)){
+    const row=document.createElement("div");
+    row.id="sub-"+parent;
+    row.className="row";
+    buttonRow(row,[["all","全部"],...Object.entries(subs)],parent,title);
+    byId("branches").append(row);
   }
-  if (years.includes(params.get("year"))) state.year = params.get("year");
-  state.q = document.getElementById("q").value = params.get("q") || "";
-  if (FILTERS.some(([id]) => id === requested)) state.type = requested;
-  buttonRow(document.getElementById("types"), FILTERS, "type");
-  buttonRow(document.getElementById("stars"), STARS, "star");
-  buttonRow(document.getElementById("years"), [["all", "全部年份"]].concat(years.map(y => [y, y + "年"])), "year");
-  buttonRow(document.getElementById("states"), STATES, "phase");
-  document.body.addEventListener("click", ev => {
-    const btn = ev.target.closest("button.chip");
-    if (!btn) return;
-    if (btn.dataset.sort) {
-      state.sort = btn.dataset.sort;
-      document.querySelectorAll("[data-sort]").forEach(el => el.classList.toggle("on", el.dataset.sort === state.sort));
-    } else if (btn.dataset.order) {
-      state.order = btn.dataset.order;
-      document.querySelectorAll("[data-order]").forEach(el => el.classList.toggle("on", el.dataset.order === state.order));
-    } else if (btn.dataset.key) {
-      state[btn.dataset.key] = btn.dataset.id;
-      btn.parentElement.querySelectorAll("button").forEach(el => el.classList.toggle("on", el === btn));
-    }
+  buttonRow(byId("stars"),STARS,"star","星级");
+  buttonRow(byId("years"),[["all","全部年份"],...years.map(y=>[y,y+"年"])],"year","年份");
+  buttonRow(byId("states"),STATES,"phase","状态");
+  buildPeople();
+  loadFilters(years);
+  document.body.addEventListener("click",ev=>{
+    const btn=ev.target.closest("button.chip");
+    if(!btn)return;
+    const {key,id,sort,order,remove}=btn.dataset;
+    if(sort)state.sort=sort;
+    else if(order)state.order=order;
+    else if(key)toggleChoice(key,id);
+    else if(remove)state.chara.delete(remove);
+    else if(btn.id==="reset"){
+      for (const k of multi) state[k].clear();
+      state.q=byId("q").value="";
+    } else return;
     render();
+    saveFilters();
   });
-  const chara = document.getElementById("chara");
-  const units = [];
-  const grouped = {};
-  function addToUnit(unit, c) {
-    if (!grouped[unit]) { grouped[unit] = []; units.push(unit); }
-    if (!grouped[unit].some(x => x.id === c.id)) grouped[unit].push(c);
-  }
-  (window.CHARACTERS || []).forEach(c => {
-    addToUnit(c.unit, c);
-  });
-  ["Double Face", "五奇人"].forEach(unit => {
-    (window.CHARACTERS || []).forEach(c => {
-      if ((c.groups || []).indexOf(unit) >= 0) addToUnit(unit, c);
-    });
-  });
-  const unitLabel = { "Double Face": "Double Face（DF，已解散）", "五奇人": "五奇人", "教师": "教师" };
-  chara.innerHTML = '<option value="all">全部角色</option>' + units.map(unit =>
-    '<optgroup label="' + escapeHtml(unitLabel[unit] || unit) + '"><option value="unit:' + escapeHtml(unit) + '">全员</option>' + grouped[unit].map(c =>
-      '<option value="' + c.id + '">' + escapeHtml(c.cnFull ? c.name + " · " + c.cnFull : c.name) + '</option>'
-    ).join("") + '</optgroup>'
-  ).join("");
-  chara.addEventListener("change", ev => { state.chara = ev.target.value; render(); });
-  document.getElementById("q").addEventListener("input", ev => { state.q = ev.target.value; render(); });
+  byId("q").addEventListener("input",ev=>{state.q=ev.target.value;render();saveFilters()});
   const lan = document.getElementById("lan");
   const host = location.hostname;
   const onLocal = host === 'localhost' || host === '127.0.0.1' || /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[0-1])\.)/.test(host);
