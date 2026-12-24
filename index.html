@@ -102,6 +102,11 @@
     position: relative;
   }
   .banner img { width: 100%; height: 100%; object-fit: cover; display: block; } .banner img + .ph { display: none; }
+  .banner.faces-strip{display:flex;align-items:stretch;justify-content:center;overflow:hidden}
+  .banner.faces-strip img{width:auto;max-width:100%;flex:1 1 0;min-width:0;object-fit:contain;background:#efe6da}
+  .banner.cn-art{aspect-ratio:1136/640}
+  .banner img{position:absolute;inset:0}
+  .banner.faces-strip img{position:static}
   .banner .ph {
     position: absolute; inset: 0;
     display: flex; align-items: flex-end;
@@ -176,13 +181,13 @@
       <div class="empty" id="empty" hidden>没有符合条件的档期。</div>
     </main>
     <footer>
-      日服时间与 banner 主要来自あんスタMusic攻略 wiki（Gamerch）各年活动/招募一览，并与 <a href="https://data.ensemble.moe/ja/events.json">data.ensemble.moe</a> 的多服时间表核对。已记录的国服时间来自该数据表；2026 年春季之后尚未写入数据表的国服窗口，按灰机百科 EventSummary2 的通用算法补了预测，并单独标出。部分近期条目的 banner 原页未上传，因此留空。本页为粉丝对照工具，图素版权归 Happy Elements 所有。
+      日服时间与 banner 主要来自あんスタMusic攻略 wiki（Gamerch）各年活动/招募一览，并与 <a href="https://data.ensemble.moe/ja/events.json">data.ensemble.moe</a> 的多服时间表核对。已记录的国服时间来自该数据表；2026 年春季之后尚未写入数据表的国服窗口，按灰机百科 EventSummary2 的通用算法补了预测，并单独标出。角色卡和章节目录参考 <a href="https://gamerch.com/ensemble-star-music/957030">Gamerch</a>、<a href="https://data.ensemble.moe/ja/cards.json">Ensemble.moe</a> 和 Enstars.link。剧情简介参考日服公告及<a href="https://www.taptap.cn/app/183321/topic?type=official">国服公告</a>，未收录逐章正文。本页为粉丝对照工具，图素版权归 Happy Elements 所有。
     同一档期因日文名多写了「スカウト！」而被拆成两条的，已合并到带图的那一条。</footer>
   </div>
-<script src="data.js?v=20261224f"></script>
-<script src="details.js?v=20261224f"></script>
+<script src="data.js?v=20261224-cards3"></script>
+<script src="details.js?v=20261224-cards3"></script>
 <script src="lan.js"></script>
-<script src="detail-ui.js?v=20261224f"></script>
+<script src="detail-ui.js?v=20261224-cards3"></script>
 <script>
 const TYPE = {
   song: "箱活", tour: "巡演", megatour: "特别巡演", shuffle: "洗牌", special: "特别活动",
@@ -282,7 +287,9 @@ function visible() {
     }
     if (!q) return true;
     const cast = (item.chars || []).map(id => (CHAR[id] && CHAR[id].name) || "").join(" ");
-    return (item.name + " " + (item.cnName || "") + " " + (item.song || "") + " " + cast).toLowerCase().includes(q);
+    const detail = window.DETAILS?.[item.id];
+    const titles = (detail?.cards || []).map(c => c.title).join(" ");
+    return ([item.name, ...(item.aliases || []), titles, detail?.storyTitle].join(" ") + " " + (item.cnName || "") + " " + (item.song || "") + " " + cast).toLowerCase().includes(q);
   });
   rows.sort((a, b) => {
     function pick(item) {
@@ -311,17 +318,21 @@ function card(item) {
   else if (!item.cnStart) badges += pill("miss", "国服未收录");
   else badges += pill("", "国服已记录");
   const extra = window.DETAILS && window.DETAILS[item.id];
-  const lead = extra && extra.cards && extra.cards.slice().sort((a, b) => (b.rarity || 0) - (a.rarity || 0))[0];
-  const art = item.banner || "";
-  const artFull = item.banner || "";
-  const img = art
-    ? '<img alt="" src="' + art + '" data-full="' + artFull + '" referrerpolicy="no-referrer" onload="if(this.naturalWidth&&this.naturalHeight&&this.naturalWidth/this.naturalHeight<1.45)this.remove()" onerror="this.remove()">'
-    : "";
+  const cards = extra?.cards || [];
+  const isCN = item.subtype === "cnonly";
+  const strip = !item.banner && !isCN && cards.length > 0;
+  const coverClass = strip ? " faces-strip" : isCN ? " cn-art" : "";
+  const picture = (src, name, fallback) => '<img loading="lazy" decoding="async" alt="' + escapeHtml(name) + '" src="' + escapeHtml(src) + '" data-backup="' + escapeHtml(fallback || "") + '" referrerpolicy="no-referrer">';
+  const img = strip
+    ? cards.slice(0,3).map(c => picture(c.bloomThumb || c.bloom, c.who, c.img)).join("")
+    : picture(item.cover || item.banner, item.name, cards[0]?.img);
   const song = item.song ? '<p class="song">歌曲 ' + escapeHtml(item.song) + "</p>" : "";
-  const cnName = item.cnName ? '<p class="cn-name">' + escapeHtml(item.cnName) + "</p>" : "";
+  const cnName = item.cnName && item.cnName !== item.name ? '<p class="cn-name">' + escapeHtml(item.cnName) + "</p>" : "";
   const castNames = (item.chars || []).map(id => CHAR[id] && CHAR[id].name).filter(Boolean);
   const cast = castNames.length ? '<p class="cast">' + escapeHtml(castNames.join(" · ")) + "</p>" : "";
-  return '<article data-id="' + escapeHtml(item.id) + '"><div class="banner">' + img + '<div class="ph">' + escapeHtml(item.name) + '</div></div><div class="body"><div class="meta">' + badges + '</div><h2>' + escapeHtml(item.name) + "</h2>" + cnName + song + cast + '<div class="times"><div class="time jp"><div class="who">日服 JST</div><p>' + fmt(item.jpStart, "Asia/Tokyo") + "<br>至 " + fmt(item.jpEnd, "Asia/Tokyo") + '</p></div><div class="time cn"><div class="who">国服 CST</div><p>' + fmt(item.cnStart, "Asia/Shanghai") + "<br>至 " + fmt(item.cnEnd, "Asia/Shanghai") + '</p></div></div><div class="lag">' + lagText(item) + (jpPhase !== "none" ? " · 日服" + phaseLabel[jpPhase] : "") + (cnPhase !== "none" ? " · 国服" + phaseLabel[cnPhase] : "") + "</div></div></article>";
+  const dateBlock = (type, label, start, end, zone) => '<div class="time ' + type + '"><div class="who">' + label + '</div><p>' + fmt(start, zone) + (end ? '<br>至 ' + fmt(end, zone) : '') + '</p></div>';
+  const times = (isCN ? "" : dateBlock("jp","日服 JST",item.jpStart,item.jpEnd,"Asia/Tokyo")) + dateBlock("cn","国服 CST",item.cnStart,item.cnEnd,"Asia/Shanghai");
+  return '<article tabindex="0" role="button" data-id="' + escapeHtml(item.id) + '"><div class="banner' + coverClass + '">' + img + '<div class="ph">' + escapeHtml(item.name) + '</div></div><div class="body"><div class="meta">' + badges + '</div><h2>' + escapeHtml(item.name) + "</h2>" + cnName + song + cast + '<div class="times"' + (isCN ? ' style="grid-template-columns:1fr"' : '') + '>' + times + '</div><div class="lag">' + lagText(item) + (jpPhase !== "none" ? " · 日服" + phaseLabel[jpPhase] : "") + (cnPhase !== "none" ? " · 国服" + phaseLabel[cnPhase] : "") + "</div></div></article>";
 }
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
@@ -334,7 +345,7 @@ function render() {
   const liveCn = data.filter(x => phaseOf(x.cnStart, x.cnEnd) === "live").length;
   document.getElementById("stats").innerHTML =
     "<span class='stat'>收录 <b>" + data.length + "</b></span>" +
-    "<span class='stat'>有 banner <b>" + data.filter(x => x.banner).length + "</b></span>" +
+    "<span class='stat'>有角色卡 <b>" + data.filter(x => window.DETAILS?.[x.id]?.cards?.length).length + "</b></span>" +
     "<span class='stat'>国服已记录 <b>" + data.filter(x => x.cnSource === "recorded").length + "</b></span>" +
     "<span class='stat'>国服预测 <b>" + data.filter(x => x.cnSource === "predicted").length + "</b></span>" +
     "<span class='stat'>官方公告 <b>" + data.filter(x => x.cnSource === "official").length + "</b></span>" + "<span class='stat'>微博核对 <b>" + data.filter(x => x.cnSource === "weibo").length + "</b></span>" +
@@ -348,6 +359,14 @@ function buttonRow(host, items, key) {
   ).join("");
 }
 function setup() {
+  document.getElementById("grid").addEventListener("error", ev => {
+    const im = ev.target;
+    if (im.tagName !== "IMG") return;
+    if (im.dataset.backup && im.dataset.backup !== im.getAttribute("src")) {
+      im.src = im.dataset.backup;
+      im.dataset.backup = "";
+    } else im.remove();
+  }, true);
   const years = Array.from(new Set(data.map(x => (x.jpStart || x.cnStart || "").slice(0, 4)))).sort();
   buttonRow(document.getElementById("types"), FILTERS, "type");
   buttonRow(document.getElementById("stars"), STARS, "star");

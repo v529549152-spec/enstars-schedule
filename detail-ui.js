@@ -18,129 +18,149 @@
       hour: "2-digit", minute: "2-digit", hourCycle: "h23"
     }).format(d);
   }
-  const style = document.createElement("style");
-  style.textContent = [
-    "article{cursor:pointer}",
-    "#detail{position:fixed;inset:0;z-index:20;display:none;background:rgba(34,28,22,.45)}",
-    "#detail.open{display:flex;justify-content:flex-end}",
-    "#detail .sheet{height:100%;width:min(640px,100%);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#fffaf3;box-shadow:-12px 0 40px rgba(70,42,18,.18);padding:22px 20px 64px}",
-    "#detail h3{font-family:'Yu Mincho','Songti SC',serif;font-size:22px;line-height:1.35;margin:8px 0 0}",
-    "#detail .cn{color:#1d6b5e;margin:4px 0 0;font-weight:650}",
-    "#detail .close{border:0;background:#221c16;color:#fffaf3;border-radius:999px;padding:6px 12px;cursor:pointer}",
-    "#detail .banner{border-radius:14px;overflow:hidden;background:#efe4d4;min-height:120px}",
-    "#detail .banner img{width:100%;display:block}",
-    "#detail section{margin-top:16px}",
-    "#detail h4{margin:0 0 8px;font-size:13px;letter-spacing:.12em;color:#a67c3d}",
-    "#detail .cardgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}",
-    "#detail .mini{border:1px solid #e3d8c8;border-radius:12px;padding:8px;background:#fff}",
-    "#detail .faces{display:grid;grid-template-columns:1fr 1fr;gap:6px}",
-    "#detail .faces figure{margin:0}",
-    "#detail .faces img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#f6f0e6;border-radius:8px;display:block;cursor:zoom-in}",
-    "#detail .banner img{cursor:zoom-in},#detail .kvshot{width:100%;max-height:540px;object-fit:contain;background:#f6f0e6;border-radius:12px;display:block;cursor:zoom-in}",
-    "#detail .faces figcaption{font-size:11px;color:#6f6458;text-align:center;margin-top:3px}",
-    "#detail .star{color:#9c2f2a;font-size:12px;letter-spacing:.08em}",
-    "#detail .note{color:#6f6458;font-size:13px;line-height:1.65}",
-    "#detail ul{margin:0;padding-left:18px;color:#221c16;line-height:1.6}",
-    "#zoom{position:fixed;inset:0;z-index:40;display:none;background:rgba(10,8,6,.88);align-items:center;justify-content:center;padding:18px}",
-    "#zoom.open{display:flex}",
-    "#zoom img{max-width:min(960px,100%);max-height:100%;object-fit:contain;border-radius:8px;background:#111}",
-    "#zoom .tip{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;font-size:13px}",
-    "@media (max-width:720px){#detail .sheet{width:100%;padding:14px 12px 72px}#detail .cardgrid{grid-template-columns:1fr}#detail h3{font-size:20px}}"
-  ].join("");
-  document.head.appendChild(style);
-  const root = document.createElement("div");
+  const lookup = new Map(window.SCHEDULE.map(item => [item.id, item]));
+  const root = document.createElement("dialog");
   root.id = "detail";
+  root.setAttribute("aria-labelledby", "detail-title");
   root.innerHTML = '<div class="sheet" id="detail-sheet"></div>';
-  document.body.appendChild(root);
-  const zoom = document.createElement("div");
+  const sheet = root.firstElementChild;
+  const zoom = document.createElement("dialog");
   zoom.id = "zoom";
-  zoom.innerHTML = '<img alt=""><div class="tip">点击空白处关闭</div>';
-  document.body.appendChild(zoom);
-  function showZoom(src) {
-    if (!src) return;
-    zoom.querySelector("img").src = src;
-    zoom.classList.add("open");
+  zoom.innerHTML = '<button type="button" aria-label="关闭大图">×</button><img alt=""><p></p>';
+  document.body.append(root, zoom);
+  const style = document.createElement("style");
+  style.textContent = `
+    article[data-id]{cursor:pointer}
+    article[data-id]:focus-visible{outline:3px solid var(--cn)}
+    #detail,#zoom{border:0;padding:0;color:var(--ink);max-width:100vw;max-height:100dvh}
+    #detail::backdrop,#zoom::backdrop{background:rgba(34,28,22,.48)}
+    #detail{margin:0 0 0 auto;width:min(680px,100%);height:100%;background:#fffaf3;box-shadow:-12px 0 40px #462a1226;overflow:hidden}
+    #detail .sheet{height:100%;overflow:auto;overscroll-behavior:contain;padding:0 20px 48px}
+    #detail .toolbar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:12px 0;background:#fffaf3;color:#916327;font-size:13px}
+    #detail button,#zoom button{cursor:pointer;font:inherit;border:0;border-radius:22px}
+    #detail .close,#zoom button{background:#221c16;color:white;padding:8px 16px}
+    #detail h3{font-family:'Yu Mincho','Songti SC',serif;font-size:22px;line-height:1.4;margin:6px 0;overflow-wrap:anywhere}
+    #detail p{margin:5px 0;line-height:1.65;overflow-wrap:anywhere}
+    #detail .translation{font-weight:650;color:var(--cn)}
+    #detail section{margin:18px 0}
+    #detail h4{margin:0 0 8px;font-size:14px;letter-spacing:.1em;color:#94632b}
+    #detail .note,#detail summary,#detail li{color:#675b50;font-size:13px;line-height:1.7}
+    #detail .story{padding:12px 15px;border-radius:12px;background:#f4ede2;font-size:15px}
+    #detail summary{cursor:pointer;color:var(--cn);font-weight:600;padding:5px 0}
+    #detail ol{padding-left:26px}
+    #detail a{color:var(--cn);font-size:13px;text-underline-offset:3px}
+    #detail .cardgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    #detail .mini{border:1px solid #e3d8c8;border-radius:14px;padding:10px;background:white;min-width:0}
+    #detail .star{color:#a15125;font-size:12px;white-space:nowrap}
+    #detail .faces{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+    #detail .wide{grid-column:1/-1}
+    #detail figure{margin:0;min-width:0}
+    #detail .faces button{width:100%;display:block;padding:0;border-radius:8px;background:#f2ebe0;overflow:hidden;cursor:zoom-in}
+    #detail .faces img{width:100%;aspect-ratio:4/5;object-fit:contain;display:block}
+    #detail .wide img{aspect-ratio:1136/640}
+    #detail figcaption{font-size:12px;text-align:center;color:#736456;margin-top:4px}
+    #detail .extra-img{max-width:100%;max-height:470px;display:block;margin:auto;cursor:zoom-in;border-radius:12px}
+    #zoom{background:transparent;overflow:hidden;color:white;max-width:96vw;max-height:96dvh;text-align:center}
+    #zoom::backdrop{background:#0e0c0bea}
+    #zoom img{display:block;max-height:80dvh;max-width:95vw;object-fit:contain;margin:auto}
+    #zoom button{display:block;margin:0 0 6px auto;font-size:22px}
+    #zoom p{font-size:13px;margin:8px 0}
+    @media(max-width:600px){#detail .sheet{padding:0 12px 40px}#detail h3{font-size:20px}#detail .cardgrid{grid-template-columns:minmax(0,1fr)}}
+  `;
+  document.head.appendChild(style);
+  function face(c, after, priority) {
+    const main = after ? c.bloom : c.img;
+    const local = after ? c.bloomThumb : c.thumb;
+    const src = local || main;
+    const label = after ? "开花后" : "开花前";
+    const alt = esc(c.who + " · " + c.title + " · " + label);
+    const backup = Number.isInteger(c.id)
+      ? "https://assets.enstars.link/assets/card_full1_" + c.id + (after ? "_evolution" : "_normal") + ".png" : "";
+    return `<figure><button type="button" data-zoom aria-label="放大 ${alt}"><img
+      alt="${alt}" src="${esc(src)}" loading="${priority ? "eager" : "lazy"}" referrerpolicy="no-referrer"
+      data-remotes="${esc([local && main, backup].filter(Boolean).join(" "))}"></button><figcaption>${label}</figcaption></figure>`;
   }
-  function hideZoom() {
-    zoom.classList.remove("open");
-    zoom.querySelector("img").removeAttribute("src");
-  }
-  zoom.addEventListener("click", hideZoom);
-  function findItem(id) {
-    return (window.SCHEDULE || []).find(x => x.id === id);
-  }
-  function open(id) {
-    const item = findItem(id);
-    if (!item) return;
-    const extra = (window.DETAILS && window.DETAILS[id]) || {};
-    const cast = (item.chars || []).map(cid => CHAR[cid] && CHAR[cid].name).filter(Boolean);
-    const cards = extra.cards || [];
-    const outfits = extra.outfits || [];
-    const mv = extra.mv || [];
-    const song = item.song || (mv[0] || "");
-    const lead = cards.slice().sort((a, b) => (b.rarity || 0) - (a.rarity || 0))[0];
-    const bannerSrc = item.banner || "";
-    const banner = bannerSrc
-      ? '<div class="banner"><img alt="" src="' + esc(bannerSrc) + '" data-full="' + esc(lead && lead.img && !item.banner ? lead.img : bannerSrc) + '" referrerpolicy="no-referrer"></div>'
-      : '<div class="banner" style="display:flex;align-items:flex-end;padding:14px;color:#6f6458">banner 稍后补充</div>';
-    function face(src, full, label) {
-      if (!src && !full) return "";
-      const thumb = src || full;
-      const big = full || src;
-      return '<figure><img alt="' + esc(label) + '" src="' + esc(thumb) + '" data-full="' + esc(big) + '" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.step){this.dataset.step=1;if(this.dataset.full){this.src=this.dataset.full;return}}this.remove()"><figcaption>' + esc(label) + ' · 点击看大图</figcaption></figure>';
+  sheet.addEventListener("error", ev => {
+    const im = ev.target;
+    if (im.tagName !== "IMG") return;
+    const fallbacks = (im.dataset.remotes || "").split(" ").filter(Boolean);
+    if (fallbacks.length) {
+      im.dataset.remotes = fallbacks.slice(1).join(" ");
+      im.src = fallbacks[0];
+    } else if (im.closest("button")) {
+      const retry = im.closest("button");
+      retry.textContent = "图片加载失败，点击重试";
+      retry.style.padding = "15px 8px";
+      retry.onclick = () => { retry.replaceChildren(im); im.src = im.src; };
     }
-    const cardHtml = cards.length
-      ? '<div class="cardgrid">' + cards.map(c =>
-          '<div class="mini"><div class="faces">' + face(c.thumb, c.img, "开花前") + face(c.bloomThumb, c.bloom, "开花后") + '</div><div class="star">' + "★".repeat(c.rarity || 0) + '</div><strong>' + esc(c.title || "未命名卡面") + '</strong><div class="note">' + esc(c.who || "") + '</div></div>'
-        ).join("") + '</div><p class="note">卡面来自偶像梦幻祭2的卡片编号。个别早期卡若图床没有文件，会只留下卡名。</p>'
-      : '<p class="note">这期的角色卡资料还没对上。有数据后会补卡面、故事和衣服。</p>';
-    const outfitHtml = outfits.length
-      ? '<ul>' + outfits.map(n => '<li>' + esc(n) + ' <span class="note">3D / Live2D 建模名</span></li>').join("") + '</ul>'
-      : '<p class="note">衣服建模尚未收录。</p>';
-    const mvHtml = (song || mv.length)
-      ? '<ul>' + (song ? '<li>活动曲 / SPP：' + esc(song) + '</li>' : '') + mv.filter(n => n !== song).map(n => '<li>' + esc(n) + '</li>').join("") + '</ul><p class="note">MV 影像文件尚未收录，这里先记下曲名。</p>'
-      : '<p class="note">MV 尚未收录。</p>';
-    const story = (extra.storyTitle || extra.story)
-      ? (extra.storyTitle ? '<p><strong>' + esc(extra.storyTitle) + '</strong></p>' : '') + (extra.story ? '<p class="note">' + esc(extra.story) + '</p>' : '') + '<p class="note">这里是资料里的官方故事标题和简介，不是逐章正文。</p>'
-      : '<p class="note">故事正文尚未收录。</p>';
-        const kvSrc = item.kv || "";
-    const kvHtml = kvSrc ? '<section><h4>\u5b98\u65b9\u4e3b\u89c6\u89c9</h4><img class="kvshot" alt="" src="' + esc(kvSrc) + '" data-full="' + esc(kvSrc) + '" referrerpolicy="no-referrer"></section>' : '';
-    document.getElementById("detail-sheet").innerHTML =
-      '<button class="close" type="button" id="detail-close">关闭</button>' +
-      banner +
-      '<p class="note">' + esc(TYPE[item.subtype] || item.subtype || "") + '</p>' +
-      '<h3>' + esc(item.name) + '</h3>' +
-      (item.cnName ? '<p class="cn">' + esc(item.cnName) + '</p>' : '<p class="note">国服译名尚未收录</p>') +
-      '<section><h4>时间</h4><p class="note">日服 JST<br>' + esc(fmt(item.jpStart, "Asia/Tokyo")) + ' 至 ' + esc(fmt(item.jpEnd, "Asia/Tokyo")) + '</p><p class="note">国服 CST<br>' + esc(fmt(item.cnStart, "Asia/Shanghai")) + ' 至 ' + esc(fmt(item.cnEnd, "Asia/Shanghai")) + '</p></section>' +
-      '<section><h4>登场偶像</h4>' + (cast.length ? '<p>' + esc(cast.join(" · ")) + '</p>' : '<p class="note">尚未标注角色。</p>') + '</section>' +
-      '<section><h4>角色卡</h4>' + kvHtml + cardHtml + '</section>' +
-      '<section><h4>故事</h4>' + story + '</section>' +
-      '<section><h4>衣服建模</h4>' + outfitHtml + '</section>' +
-      '<section><h4>MV</h4>' + mvHtml + '</section>';
-    root.classList.add("open");
+  }, true);
+  function show(item) {
+    const info = window.DETAILS?.[item.id];
+    if (!info?.cards?.length) {
+      sheet.innerHTML = '<button class="close" type="button">关闭</button><h3 id="detail-title">' + esc(item.name) + '</h3><p>详情数据加载失败，请重新载入。</p><button type="button" id="retry">重新载入</button>';
+      sheet.querySelector("#retry").onclick = () => location.reload();
+    } else {
+      const cards = info.cards;
+      const people = [...new Set(cards.map(c => c.who))];
+      const title = info.storyTitle;
+      const search = "https://search.bilibili.com/all?keyword=" + encodeURIComponent("偶像梦幻祭2 " + (item.cnName || title || item.name) + " 剧情");
+      const episodes = info.episodes || [];
+      const story = `<section class="story"><h4>${esc(info.storyLabel || "故事")}</h4>
+        ${title ? "<strong>" + esc(title) + "</strong>" : ""}
+        ${info.story ? "<p>" + esc(info.story) + "</p>" : ""}
+        ${episodes.length ? '<details><summary>章节目录 · ' + episodes.length + ' 话</summary><ol>' + episodes.map(t => "<li>" + esc(t) + "</li>").join("") + "</ol></details>" : ""}
+        ${!title && !info.story && !episodes.length ? '<p class="note">暂无可核实的关联剧情。</p>' : ""}
+        <a href="${esc(search)}" target="_blank" rel="noopener noreferrer">在哔哩哔哩搜索相关剧情 ↗</a></section>`;
+      const gallery = cards.map((c, i) => `<div class="mini${c.id >= 90000 ? " wide" : ""}">
+        <strong>${esc(c.who)}</strong> <span class="star">${"★".repeat(c.rarity)}</span>
+        <p class="note">${esc(c.title)}</p><div class="faces">${face(c,false,i < 2)}${face(c,true,i < 2)}</div>
+        ${c.page ? '<a href="https://gamerch.com/ensemble-star-music/' + esc(c.page) + '" target="_blank" rel="noopener noreferrer">卡片资料 ↗</a>' : ""}
+        </div>`).join("");
+      const time = (label,start,end,tz) => start ? '<p class="note">' + label + '　' + esc(fmt(start,tz)) + (end ? " 至 " + esc(fmt(end,tz)) : " 上线") + '</p>' : "";
+      const songs = [...new Set([item.song,...(info.mv || [])].filter(Boolean))];
+      sheet.innerHTML = `<div class="toolbar"><span>${esc(TYPE[item.subtype] || item.subtype)} · ${cards.length} 张角色卡</span><button class="close" type="button" id="detail-close">关闭</button></div>
+        <h3 id="detail-title">${esc(item.name)}</h3>
+        ${item.cnName && item.cnName !== item.name ? '<p class="translation">' + esc(item.cnName) + "</p>" : ""}
+        <section><h4>登场偶像</h4><p>${esc(people.join(" · "))}</p></section>
+        ${story}
+        <section><h4>角色卡 · 点击放大</h4><div class="cardgrid">${gallery}</div></section>
+        <section><h4>时间</h4>${time("日服 JST",item.jpStart,item.jpEnd,"Asia/Tokyo")}${time(item.cnSource === "predicted" ? "国服预测 CST" : "国服 CST",item.cnStart,item.cnEnd,"Asia/Shanghai")}</section>
+        ${info.outfits?.length ? '<section><h4>服装</h4><p>' + esc(info.outfits.join(" · ")) + '</p></section>' : ""}
+        ${songs.length ? '<section><h4>活动曲 / SPP</h4><p>' + esc(songs.join(" · ")) + '</p></section>' : ""}
+        ${[item.banner,item.kv].filter(Boolean).map(src => '<section><img class="extra-img" loading="lazy" data-zoom src="' + esc(src) + '" alt="' + esc(item.name) + '"></section>').join("")}`;
+    }
     document.body.classList.add("detail-open");
-    document.getElementById("detail-sheet").querySelectorAll("img[data-full]").forEach(img => {
-      img.addEventListener("click", ev => {
-        ev.stopPropagation();
-        showZoom(img.getAttribute("data-full") || img.src);
-      });
-    });
-    document.getElementById("detail-close").onclick = close;
+    root.showModal();
+    sheet.scrollTop = 0;
   }
-  function close() {
-    hideZoom();
-    root.classList.remove("open");
+  root.addEventListener("close", () => {
     document.body.classList.remove("detail-open");
-  }
-  root.addEventListener("click", ev => { if (ev.target === root) close(); });
+    sheet.replaceChildren();
+  });
+  root.addEventListener("click", ev => {
+    if (ev.target === root || ev.target.closest(".close")) return root.close();
+    const im = ev.target.closest("[data-zoom]") && ev.target.closest("img");
+    const image = im || ev.target.closest("button[data-zoom]")?.querySelector("img");
+    if (!image?.naturalWidth) return;
+    const big = zoom.querySelector("img");
+    big.src = image.currentSrc || image.src;
+    big.alt = image.alt;
+    zoom.querySelector("p").textContent = image.alt;
+    zoom.showModal();
+  });
+  zoom.addEventListener("click", () => zoom.close());
   document.addEventListener("click", ev => {
     const article = ev.target.closest("article[data-id]");
-    if (!article || root.contains(article)) return;
-    open(article.getAttribute("data-id"));
+    if (article && lookup.has(article.dataset.id)) show(lookup.get(article.dataset.id));
   });
   document.addEventListener("keydown", ev => {
-    if (ev.key !== "Escape") return;
-    if (zoom.classList.contains("open")) hideZoom();
-    else close();
+    if ((ev.key === "Enter" || ev.key === " ") && ev.target.matches("article[data-id]")) {
+      ev.preventDefault();
+      ev.target.click();
+    }
+  });
+  document.addEventListener("DOMContentLoaded", () => {
+    const entry = new URLSearchParams(location.search).get("entry");
+    if (lookup.has(entry)) show(lookup.get(entry));
   });
 })();
