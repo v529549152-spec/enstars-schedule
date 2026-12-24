@@ -36,7 +36,7 @@
     "#detail .faces{display:grid;grid-template-columns:1fr 1fr;gap:6px}",
     "#detail .faces figure{margin:0}",
     "#detail .faces img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#f6f0e6;border-radius:8px;display:block;cursor:zoom-in}",
-    "#detail .banner img{cursor:zoom-in}",
+    "#detail .banner img{cursor:zoom-in},#detail .kvshot{width:100%;max-height:540px;object-fit:contain;background:#f6f0e6;border-radius:12px;display:block;cursor:zoom-in}",
     "#detail .faces figcaption{font-size:11px;color:#6f6458;text-align:center;margin-top:3px}",
     "#detail .star{color:#9c2f2a;font-size:12px;letter-spacing:.08em}",
     "#detail .note{color:#6f6458;font-size:13px;line-height:1.65}",
@@ -103,6 +103,8 @@
     const story = (extra.storyTitle || extra.story)
       ? (extra.storyTitle ? '<p><strong>' + esc(extra.storyTitle) + '</strong></p>' : '') + (extra.story ? '<p class="note">' + esc(extra.story) + '</p>' : '') + '<p class="note">这里是资料里的官方故事标题和简介，不是逐章正文。</p>'
       : '<p class="note">故事正文尚未收录。</p>';
+        const kvSrc = item.kv || "";
+    const kvHtml = kvSrc ? '<section><h4>\u5b98\u65b9\u4e3b\u89c6\u89c9</h4><img class="kvshot" alt="" src="' + esc(kvSrc) + '" data-full="' + esc(kvSrc) + '" referrerpolicy="no-referrer"></section>' : '';
     document.getElementById("detail-sheet").innerHTML =
       '<button class="close" type="button" id="detail-close">关闭</button>' +
       banner +
@@ -111,7 +113,7 @@
       (item.cnName ? '<p class="cn">' + esc(item.cnName) + '</p>' : '<p class="note">国服译名尚未收录</p>') +
       '<section><h4>时间</h4><p class="note">日服 JST<br>' + esc(fmt(item.jpStart, "Asia/Tokyo")) + ' 至 ' + esc(fmt(item.jpEnd, "Asia/Tokyo")) + '</p><p class="note">国服 CST<br>' + esc(fmt(item.cnStart, "Asia/Shanghai")) + ' 至 ' + esc(fmt(item.cnEnd, "Asia/Shanghai")) + '</p></section>' +
       '<section><h4>登场偶像</h4>' + (cast.length ? '<p>' + esc(cast.join(" · ")) + '</p>' : '<p class="note">尚未标注角色。</p>') + '</section>' +
-      '<section><h4>角色卡</h4>' + cardHtml + '</section>' +
+      '<section><h4>角色卡</h4>' + kvHtml + cardHtml + '</section>' +
       '<section><h4>故事</h4>' + story + '</section>' +
       '<section><h4>衣服建模</h4>' + outfitHtml + '</section>' +
       '<section><h4>MV</h4>' + mvHtml + '</section>';
