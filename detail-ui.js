@@ -87,7 +87,7 @@
       if (!src && !full) return "";
       const thumb = src || full;
       const big = full || src;
-      return '<figure><img alt="' + esc(label) + '" src="' + esc(thumb) + '" data-full="' + esc(big) + '" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.step){this.dataset.step=1;if(this.dataset.full){this.src=this.dataset.full;return}}this.remove()"><figcaption>' + esc(label) + '</figcaption></figure>';
+      return '<figure><img alt="' + esc(label) + '" src="' + esc(thumb) + '" data-full="' + esc(big) + '" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.step){this.dataset.step=1;if(this.dataset.full){this.src=this.dataset.full;return}}this.remove()"><figcaption>' + esc(label) + ' · 点击看大图</figcaption></figure>';
     }
     const cardHtml = cards.length
       ? '<div class="cardgrid">' + cards.map(c =>
