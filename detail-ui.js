@@ -58,6 +58,9 @@
     #detail .faces button{width:100%;display:block;padding:0;border-radius:8px;background:#f2ebe0;overflow:hidden;cursor:zoom-in}
     #detail .faces img{width:100%;aspect-ratio:4/5;object-fit:contain;display:block}
     #detail .wide img{aspect-ratio:1136/640}
+    .poster-frame{display:block;overflow:hidden;position:relative;aspect-ratio:344/430}
+    #detail .poster-frame img,#zoom .poster-frame img{position:absolute;width:244.18605%;height:auto;max-width:none;max-height:none;aspect-ratio:auto;margin:0}
+    #zoom .poster-frame{width:min(90vw,62dvh,516px);margin:auto;border-radius:10px}
     #detail figcaption{font-size:12px;text-align:center;color:#736456;margin-top:4px}
     #detail .extra-img{max-width:100%;max-height:470px;display:block;margin:auto;cursor:zoom-in;border-radius:12px}
     #zoom{background:transparent;overflow:hidden;color:white;max-width:96vw;max-height:96dvh;text-align:center}
@@ -74,6 +77,12 @@
     const src = local || main;
     const label = after ? "开花后" : "开花前";
     const alt = esc(c.who + " · " + c.title + " · " + label);
+    if (c.posterY) {
+      // Each official sheet places the two portraits side by side in 344 × 430 frames.
+      const left = after ? 446 : 55;
+      return `<figure><button type="button" data-zoom aria-label="放大 ${alt}"><span class="poster-frame"><img
+        src="${esc(src)}" alt="${alt}" style="left:${-left / 344 * 100}%;top:${-c.posterY / 430 * 100}%"></span></button><figcaption>${label}</figcaption></figure>`;
+    }
     const backup = Number.isInteger(c.id)
       ? "https://assets.enstars.link/assets/card_full1_" + c.id + (after ? "_evolution" : "_normal") + ".png" : "";
     return `<figure><button type="button" data-zoom aria-label="放大 ${alt}"><img
@@ -111,21 +120,22 @@
         ${episodes.length ? '<details><summary>章节目录 · ' + episodes.length + ' 话</summary><ol>' + episodes.map(t => "<li>" + esc(t) + "</li>").join("") + "</ol></details>" : ""}
         ${!title && !info.story && !episodes.length ? '<p class="note">暂无可核实的关联剧情。</p>' : ""}
         ${info.source ? '<a href="' + esc(info.source) + '" target="_blank" rel="noopener noreferrer">国服公告 ↗</a>　' : ""}
+        ${info.related ? '<a href="' + esc(info.related[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(info.related[0]) + ' ↗</a>　' : ""}
         <a href="${esc(search)}" target="_blank" rel="noopener noreferrer">在哔哩哔哩搜索相关剧情 ↗</a></section>`;
-      const gallery = cards.map((c, i) => `<div class="mini${c.id >= 90000 ? " wide" : ""}">
+      const gallery = cards.map((c, i) => `<div class="mini${c.id >= 90000 && !c.posterY ? " wide" : ""}">
         <strong>${esc(c.who)}</strong> <span class="star">${"★".repeat(c.rarity)}</span>
-        <p class="note">${esc(c.title)}</p><div class="faces">${face(c,false,i < 6)}${face(c,true,i < 6)}</div>
+        <p class="note">${esc(c.title)}${c.jpTitle ? " · " + esc(c.jpTitle) : ""}</p><div class="faces">${face(c,false,i < 6)}${face(c,true,i < 6)}</div>
         ${c.page ? '<a href="https://gamerch.com/ensemble-star-music/' + esc(c.page) + '" target="_blank" rel="noopener noreferrer">卡片资料 ↗</a>' : ""}
         </div>`).join("");
       const time = (label,start,end,tz) => start ? '<p class="note">' + label + '　' + esc(fmt(start,tz)) + (end ? " 至 " + esc(fmt(end,tz)) : " 上线") + '</p>' : "";
       const songs = [...new Set([item.song,...(info.mv || [])].filter(Boolean))];
-      sheet.innerHTML = `<div class="toolbar"><span>${esc(TYPE[item.subtype] || item.subtype)} · ${cards.length} 张角色卡</span><button class="close" type="button" id="detail-close">关闭</button></div>
+      sheet.innerHTML = `<div class="toolbar"><span>${esc(item.anniversary ? item.anniversary + "限定卡池" : TYPE[item.subtype] || item.subtype)} · ${cards.length} 张角色卡</span><button class="close" type="button" id="detail-close">关闭</button></div>
         <h3 id="detail-title">${esc(item.name)}</h3>
         ${item.cnName && item.cnName !== item.name ? '<p class="translation">' + esc(item.cnName) + "</p>" : ""}
         <section><h4>登场偶像</h4><p>${esc(people.join(" · "))}</p></section>
         ${story}
         <section><h4>角色卡 · 点击放大</h4><div class="cardgrid">${gallery}</div></section>
-        <section><h4>时间</h4>${time("日服 JST",item.jpStart,item.jpEnd,"Asia/Tokyo")}${time(item.cnSource === "predicted" ? "国服预测 CST" : "国服 CST",item.cnStart,item.cnEnd,"Asia/Shanghai")}</section>
+        <section><h4>时间</h4>${item.jpDate ? '<p class="note">日服 JST　' + esc(item.jpDate) + ' 上线</p>' : time("日服 JST",item.jpStart,item.jpEnd,"Asia/Tokyo")}${time(item.cnSource === "predicted" ? "国服预测 CST" : "国服 CST",item.cnStart,item.cnEnd,"Asia/Shanghai")}</section>
         ${info.outfits?.length ? '<section><h4>服装</h4><p>' + esc(info.outfits.join(" · ")) + '</p></section>' : ""}
         ${songs.length ? '<section><h4>活动曲 / SPP</h4><p>' + esc(songs.join(" · ")) + '</p></section>' : ""}
         ${[item.banner,item.kv].filter(Boolean).map(src => '<section><img class="extra-img" loading="lazy" data-zoom src="' + esc(src) + '" alt="' + esc(item.name) + '"></section>').join("")}`;
@@ -144,9 +154,13 @@
     const im = ev.target.closest("img[data-zoom]");
     const image = im || ev.target.closest("button[data-zoom]")?.querySelector("img");
     if (!image?.naturalWidth) return;
-    const big = zoom.querySelector("img");
-    big.src = image.currentSrc || image.src;
-    big.alt = image.alt;
+    const crop = image.closest(".poster-frame");
+    const big = crop ? crop.cloneNode(true) : new Image();
+    if (!crop) {
+      big.src = image.currentSrc || image.src;
+      big.alt = image.alt;
+    }
+    zoom.children[1].replaceWith(big);
     zoom.querySelector("p").textContent = image.alt;
     zoom.showModal();
   });
