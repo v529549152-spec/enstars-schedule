@@ -185,16 +185,49 @@ const go=new URL('valkyrie.html',location.href);go.search=location.search;go.sea
   .banner.cn-art.five img{object-fit:contain}
   .banner.cn-art.five .masked{width:100%;height:auto;object-fit:initial;object-position:top;top:0}
   @media(max-width:720px){.guide{font-size:12px}.row{gap:6px}#branches{padding:9px}#branches .filter-label{width:100%}.chip,button.chip{padding:7px 10px}#people{padding:14px}}
+
+.site-sections{width:min(1180px,calc(100% - 32px));margin:0 auto;padding:26px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;line-height:1.25}
+.site-sections .section-link{--accent:#1d6b5e;--tint:#e3eee7;position:relative;isolation:isolate;overflow:hidden;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:9px;padding:21px clamp(18px,2.35vw,32px) 24px;border-radius:16px;border:1px solid #dccfbf;color:#302420;text-decoration:none;background:linear-gradient(112deg,#fffdf9 36%,var(--tint));box-shadow:0 3px 12px #57361909}
+.site-sections .stories{--accent:#88294e;--tint:#f2dbe1}
+.site-sections .section-link:is(:hover,[aria-current]){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent),0 5px 16px #5233360c}
+.site-sections .section-link[aria-current]:after{content:"";position:absolute;bottom:0;left:0;right:0;height:5px;background:var(--accent)}
+.site-sections .section-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.site-sections .section-name{margin:0;color:inherit;font:600 clamp(25px,3.1vw,39px)/1.23 Georgia,"Yu Mincho","Songti SC","Noto Serif SC",serif;white-space:nowrap}
+.site-sections .section-name span{color:inherit}
+.site-sections .section-name .jp{color:#a5322b}
+.site-sections .section-name .cn{color:#186c60}
+.site-sections .stories .section-name{color:#742442}
+.site-sections .eyebrow{font:600 12px/1.2 system-ui,sans-serif;letter-spacing:.14em;display:flex;align-items:center;gap:8px;color:var(--accent)}
+.site-sections .eyebrow svg{width:18px;height:18px;flex:none}
+.site-sections .direction{font-size:18px;line-height:1;font-weight:400;letter-spacing:0}
+.site-sections [aria-current] .direction{visibility:hidden}
+.site-sections .portraits{position:absolute;inset:0 0 0 auto;width:46%;overflow:hidden;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 22%);pointer-events:none}
+.site-sections img{position:absolute;top:0;height:138%;width:auto;max-width:none;right:-34%}
+.site-sections img+img{right:5%}
+@media(max-width:900px){.site-sections{gap:10px}.site-sections .section-link{padding:17px 16px 20px}.site-sections .portraits{width:39%}.site-sections img{height:110%;right:-50%}.site-sections img+img{right:-4%}}
+@media(max-width:720px){.site-sections{width:calc(100% - 16px);padding-top:12px;gap:8px}.site-sections .section-link{padding:14px 12px 17px;gap:7px;border-radius:12px}.site-sections .section-name{font-size:clamp(19px,4.8vw,27px);white-space:normal;line-height:1.26}.site-sections .line{display:block;white-space:nowrap}.site-sections .eyebrow{font-size:10px;gap:5px;letter-spacing:.08em}.site-sections .eyebrow svg{width:15px;height:15px}.site-sections .direction{font-size:15px}.site-sections .portraits{width:51%;top:26%}.site-sections img{height:95%;top:auto;bottom:0;right:-40%}.site-sections img+img{right:1%}}
+@media(max-width:480px){.site-sections .portraits{width:47%;top:42%}.site-sections img{height:auto;width:155%;right:-50%}.site-sections img+img{right:-6%}}
+@media(max-width:359px){.site-sections .section-link{padding:12px 8px 15px}.site-sections .section-name{font-size:17px}.site-sections .eyebrow{font-size:9px;letter-spacing:0}.site-sections .portraits{display:none}}
+
+  .wrap>header{padding-top:4px}.wrap>header>.lead{max-width:1000px}
 </style>
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="portrait-hiyori" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" transform="scale(0.001190476190,0.000238095238)" d="M0 116 Q12 96 53 96 Q124 99 180 161 Q199 126 208 131 Q214 136 204 137 Q197 140 183 165 Q204 196 192 225 Q163 314 147 347 Q180 343 179 363 L179 417 L198 417 Q211 416 212 429 Q224 426 223 435 Q230 425 237 436 L237 444 Q250 439 246 451 Q249 426 259 423 Q254 400 282 385 L282 370 Q258 394 243 376 Q256 386 265 367 L266 350 Q247 346 235 326 Q226 310 231 288 Q227 272 228 256 Q206 291 217 310 Q189 277 230 216 Q244 176 256 157 Q201 179 213 228 Q194 183 222 170 L260 149 Q268 109 313 72 Q292 35 355 12 Q411 -6 424 20 Q449 20 496 39 Q567 32 580 4 Q571 36 528 48 Q589 49 603 94 Q639 114 646 74 Q653 119 613 129 Q663 158 669 125 Q670 150 644 156 Q679 175 679 217 Q681 240 657 237 Q685 222 638 186 Q667 221 640 265 Q645 290 675 282 Q658 303 642 296 Q650 316 651 328 L676 326 L689 319 L700 326 L719 327 L732 344 L731 351 Q754 350 770 397 Q790 411 794 427 L807 414 L821 420 L810 432 L796 430 Q807 448 802 472 L810 480 L840 496 L840 560 H0Z
  M216 477 L209 471 Q220 466 217 458 L226 450 L236 459 L243 458 L240 469 Z M615 338 L629 310 Q641 314 649 330 L633 334Z"/></clipPath><clipPath id="portrait-eichi" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" transform="scale(0.001190476190,0.000233372229)" d="M0 397 Q29 384 99 401 L103 373 Q112 359 181 407 L197 394 L209 397 L262 375 L269 361 Q236 376 204 375 Q245 368 246 328 Q222 345 190 343 Q210 340 213 333 L204 337 Q225 315 231 304 Q215 310 203 311 L203 320 L201 311 Q188 313 185 307 Q169 315 150 307 Q173 297 213 260 L216 254 Q173 272 97 241 L102 238 Q37 231 29 203 Q99 222 231 163 L165 152 Q173 146 227 141 Q230 110 241 81 L115 0 H144 Q175 7 211 23 L200 12 Q222 7 279 33 L298 22 L281 0 H320 L331 8 Q353 1 395 7 L394 2 L405 11 Q480 25 520 91 L612 0 H633 Q632 20 609 59 L676 31 Q675 54 590 96 Q584 111 555 147 Q627 128 682 106 Q679 129 602 172 L658 168 Q640 188 602 205 L606 230 L638 245 Q626 254 593 250 Q601 284 650 292 Q632 300 594 288 Q605 303 646 319 Q637 327 606 326 L605 363 Q653 343 720 342 Q715 356 672 379 L701 395 L708 387 L759 420 L762 435 Q785 440 838 425 L838 404 L840 403 V550 H0Z
  M247 88 L267 107 L259 137 L234 140 Q235 116 247 88Z M273 112 L290 127 L266 134Z M286 34 L301 26 L311 42 L305 46Z M339 13 Q360 7 391 12 Q367 13 349 18 Z M354 22 Q380 15 396 19 L398 66Z M423 23 Q443 34 453 51 L440 77 L434 76Z M461 56 L469 95 L488 105 Q482 85 461 56Z M441 26 Q481 48 500 106 L515 95 Q487 47 441 26 Z"/></clipPath></defs></svg>
+  <nav class="site-sections" aria-label="网站主分类">
+  <a class="section-link schedule" id="back" href="./?v=sections1" aria-current="page">
+    <span class="eyebrow" aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m4 0h3M7 17h3"/></svg>SCHEDULE<span class="direction">→</span></span>
+    <h1 class="section-name"><span class="line"><span class="jp">日服</span> 与 <span class="cn">国服</span></span> <span class="line">档期对照</span></h1>
+  </a>
+  <a class="section-link stories" id="vk-library" href="valkyrie.html?v=sections1">
+    <span class="eyebrow" aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg>STORIES<span class="direction">→</span></span>
+    <span class="section-name"><span class="line">Valkyrie</span> <span class="line">剧情</span></span><span class="portraits" aria-hidden="true"><img src="art/90180-evolution.png" alt=""><img src="art/97005_evolution.webp" alt=""></span>
+  </a>
+</nav>
   <div class="wrap">
     <header>
-      <p class="kicker">Ensemble Stars!! Music</p>
-      <h1><span>日服</span> 与 <em>国服</em> 档期对照</h1>
       <p class="lead">收录偶像梦幻祭2的活动与卡池，包括周年限定和国服原创内容。日服时间为日本时间，国服时间为北京时间。标成「预测」的国服日期根据相邻场次和配套招募推算，运营改期时可能不准。「官方公告」表示能从官方发布的公告中核实起止时间。「微博核对」来自更早整理的官方微博公告。「已核对上线日」只显示有记录的国服日期。「国服待公告」表示尚未找到国服排期。</p>
       <p class="lan" id="lan"></p>
       <div class="stats" id="stats"></div>
@@ -577,6 +610,12 @@ function saveFilters() {
   if (location.protocol.startsWith("http")) history.replaceState(null,"",url);
 }
 function setup() {
+  const storyPage=byId("vk-library");
+  try{
+    const last=new URL(sessionStorage.getItem("story-last"));
+    if(last.origin===location.origin&&last.pathname===new URL("valkyrie.html",location.href).pathname) storyPage.href=last.href;
+  }catch{}
+  storyPage.addEventListener("click",()=>{try{sessionStorage.setItem("vk-back",location.href)}catch{}});
   document.getElementById("grid").addEventListener("error", ev => {
     const im = ev.target;
     if (im.tagName !== "IMG") return;
@@ -587,8 +626,6 @@ function setup() {
   }, true);
   const years = Array.from(new Set(data.flatMap(x => [x.jpStart, x.cnStart].filter(Boolean).map(t => t.slice(0,4))))).sort();
   buttonRow(byId("types"),FILTERS,"type","分类");
-  byId("types").insertAdjacentHTML("beforeend",'<a id="vk-library" class="chip" style="text-decoration:none;color:#8c284c;background:#fff4f7;border-color:#dcb7c0;font-weight:650" href="valkyrie.html?v=2">Valkyrie 剧情 <span aria-hidden="true">›</span></a>');
-  byId("vk-library").addEventListener("click",()=>{try{sessionStorage.setItem("vk-back",location.href)}catch{}});
   for(const [parent,[title,subs]] of Object.entries(GROUPS)){
     const row=document.createElement("div");
     row.id="sub-"+parent;
