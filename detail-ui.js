@@ -22,8 +22,8 @@
   style.textContent = [
     "article{cursor:pointer}",
     "#detail{position:fixed;inset:0;z-index:20;display:none;background:rgba(34,28,22,.45)}",
-    "#detail.open{display:block}",
-    "#detail .sheet{position:absolute;top:0;right:0;height:100%;width:min(560px,100%);overflow:auto;background:#fffaf3;box-shadow:-12px 0 40px rgba(70,42,18,.18);padding:22px 20px 40px}",
+    "#detail.open{display:flex;justify-content:flex-end}",
+    "#detail .sheet{height:100%;width:min(640px,100%);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#fffaf3;box-shadow:-12px 0 40px rgba(70,42,18,.18);padding:22px 20px 64px}",
     "#detail h3{font-family:'Yu Mincho','Songti SC',serif;font-size:22px;line-height:1.35;margin:8px 0 0}",
     "#detail .cn{color:#1d6b5e;margin:4px 0 0;font-weight:650}",
     "#detail .close{border:0;background:#221c16;color:#fffaf3;border-radius:999px;padding:6px 12px;cursor:pointer}",
@@ -35,18 +35,37 @@
     "#detail .mini{border:1px solid #e3d8c8;border-radius:12px;padding:8px;background:#fff}",
     "#detail .faces{display:grid;grid-template-columns:1fr 1fr;gap:6px}",
     "#detail .faces figure{margin:0}",
-    "#detail .faces img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#f6f0e6;border-radius:8px;display:block}",
+    "#detail .faces img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#f6f0e6;border-radius:8px;display:block;cursor:zoom-in}",
+    "#detail .banner img{cursor:zoom-in}",
     "#detail .faces figcaption{font-size:11px;color:#6f6458;text-align:center;margin-top:3px}",
     "#detail .star{color:#9c2f2a;font-size:12px;letter-spacing:.08em}",
     "#detail .note{color:#6f6458;font-size:13px;line-height:1.65}",
     "#detail ul{margin:0;padding-left:18px;color:#221c16;line-height:1.6}",
-    "@media (max-width:720px){#detail .sheet{width:100%;padding:14px 12px 28px}#detail .cardgrid{grid-template-columns:1fr}#detail h3{font-size:20px}}"
+    "#zoom{position:fixed;inset:0;z-index:40;display:none;background:rgba(10,8,6,.88);align-items:center;justify-content:center;padding:18px}",
+    "#zoom.open{display:flex}",
+    "#zoom img{max-width:min(960px,100%);max-height:100%;object-fit:contain;border-radius:8px;background:#111}",
+    "#zoom .tip{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;font-size:13px}",
+    "@media (max-width:720px){#detail .sheet{width:100%;padding:14px 12px 72px}#detail .cardgrid{grid-template-columns:1fr}#detail h3{font-size:20px}}"
   ].join("");
   document.head.appendChild(style);
   const root = document.createElement("div");
   root.id = "detail";
   root.innerHTML = '<div class="sheet" id="detail-sheet"></div>';
   document.body.appendChild(root);
+  const zoom = document.createElement("div");
+  zoom.id = "zoom";
+  zoom.innerHTML = '<img alt=""><div class="tip">点击空白处关闭</div>';
+  document.body.appendChild(zoom);
+  function showZoom(src) {
+    if (!src) return;
+    zoom.querySelector("img").src = src;
+    zoom.classList.add("open");
+  }
+  function hideZoom() {
+    zoom.classList.remove("open");
+    zoom.querySelector("img").removeAttribute("src");
+  }
+  zoom.addEventListener("click", hideZoom);
   function findItem(id) {
     return (window.SCHEDULE || []).find(x => x.id === id);
   }
@@ -59,14 +78,16 @@
     const outfits = extra.outfits || [];
     const mv = extra.mv || [];
     const song = item.song || (mv[0] || "");
-    const banner = item.banner
-      ? '<div class="banner"><img alt="" src="' + esc(item.banner) + '"></div>'
+    const lead = cards.slice().sort((a, b) => (b.rarity || 0) - (a.rarity || 0))[0];
+    const bannerSrc = item.banner || (lead && (lead.img || lead.thumb)) || "";
+    const banner = bannerSrc
+      ? '<div class="banner"><img alt="" src="' + esc(bannerSrc) + '" data-full="' + esc(lead && lead.img && !item.banner ? lead.img : bannerSrc) + '" referrerpolicy="no-referrer"></div>'
       : '<div class="banner" style="display:flex;align-items:flex-end;padding:14px;color:#6f6458">banner 稍后补充</div>';
     function face(src, full, label) {
       if (!src && !full) return "";
       const thumb = src || full;
       const big = full || src;
-      return '<figure><img alt="' + esc(label) + '" src="' + esc(thumb) + '" data-full="' + esc(big) + '" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.full&&this.src!==this.dataset.full){this.src=this.dataset.full}else{this.parentElement.remove()}"><figcaption>' + esc(label) + '</figcaption></figure>';
+      return '<figure><img alt="' + esc(label) + '" src="' + esc(thumb) + '" data-full="' + esc(big) + '" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.step){this.dataset.step=1;if(this.dataset.full){this.src=this.dataset.full;return}}this.remove()"><figcaption>' + esc(label) + '</figcaption></figure>';
     }
     const cardHtml = cards.length
       ? '<div class="cardgrid">' + cards.map(c =>
@@ -95,14 +116,29 @@
       '<section><h4>衣服建模</h4>' + outfitHtml + '</section>' +
       '<section><h4>MV</h4>' + mvHtml + '</section>';
     root.classList.add("open");
+    document.body.classList.add("detail-open");
+    document.getElementById("detail-sheet").querySelectorAll("img[data-full]").forEach(img => {
+      img.addEventListener("click", ev => {
+        ev.stopPropagation();
+        showZoom(img.getAttribute("data-full") || img.src);
+      });
+    });
     document.getElementById("detail-close").onclick = close;
   }
-  function close() { root.classList.remove("open"); }
+  function close() {
+    hideZoom();
+    root.classList.remove("open");
+    document.body.classList.remove("detail-open");
+  }
   root.addEventListener("click", ev => { if (ev.target === root) close(); });
   document.addEventListener("click", ev => {
     const article = ev.target.closest("article[data-id]");
     if (!article || root.contains(article)) return;
     open(article.getAttribute("data-id"));
   });
-  document.addEventListener("keydown", ev => { if (ev.key === "Escape") close(); });
+  document.addEventListener("keydown", ev => {
+    if (ev.key !== "Escape") return;
+    if (zoom.classList.contains("open")) hideZoom();
+    else close();
+  });
 })();
