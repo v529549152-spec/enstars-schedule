@@ -60,9 +60,8 @@
   }
   .stat b { font-variant-numeric: tabular-nums; }
   .bar {
-    position: sticky; top: 0; z-index: 5;
-    background: rgba(244,239,230,.92);
-    backdrop-filter: blur(10px);
+    position: relative;
+    background: var(--bg);
     border-bottom: 1px solid transparent;
     padding: 10px 0 12px;
   }
@@ -79,12 +78,12 @@
     font: inherit;
     color: var(--ink);
   }
-  .scroll { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .scroll::-webkit-scrollbar { display: none; }
+  .scroll { flex-wrap: wrap; overflow: visible; }
   .lan { margin: 8px 0 0; color: var(--cn); font-size: 13px; word-break: break-all; }
   button.chip { cursor: pointer; }
   button.chip.on { background: var(--ink); color: #fffaf3; border-color: var(--ink); }
   main { padding: 8px 0 48px; }
+  body.detail-open { overflow: hidden; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
   article {
     background: var(--card);
@@ -94,6 +93,7 @@
     box-shadow: var(--shadow);
     display: flex;
     flex-direction: column;
+    min-width: 0;
   }
   .banner {
     aspect-ratio: 2.28 / 1;
@@ -309,8 +309,12 @@ function card(item) {
   else if (item.cnSource === "official") badges += pill("weibo", "官方公告"); else if (item.cnSource === "weibo") badges += pill("weibo", "微博核对");
   else if (!item.cnStart) badges += pill("miss", "国服未收录");
   else badges += pill("", "国服已记录");
-  const img = item.banner
-    ? '<img alt="" src="' + item.banner + '" referrerpolicy="no-referrer" onerror="this.remove()">'
+  const extra = window.DETAILS && window.DETAILS[item.id];
+  const lead = extra && extra.cards && extra.cards.slice().sort((a, b) => (b.rarity || 0) - (a.rarity || 0))[0];
+  const art = item.banner || (lead && (lead.thumb || lead.img)) || "";
+  const artFull = item.banner || (lead && (lead.img || lead.thumb)) || art;
+  const img = art
+    ? '<img alt="" src="' + art + '" data-full="' + artFull + '" referrerpolicy="no-referrer" onerror="if(!this.dataset.step&&this.dataset.full){this.dataset.step=1;this.src=this.dataset.full}else{this.remove()}">'
     : "";
   const song = item.song ? '<p class="song">歌曲 ' + escapeHtml(item.song) + "</p>" : "";
   const cnName = item.cnName ? '<p class="cn-name">' + escapeHtml(item.cnName) + "</p>" : "";
