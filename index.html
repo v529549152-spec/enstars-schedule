@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>偶像梦幻祭2 日服 / 国服档期对照</title>
+<style>
+  :root {
+    --bg: #f4efe6;
+    --ink: #221c16;
+    --muted: #6f6458;
+    --line: #e3d8c8;
+    --card: #fffaf3;
+    --jp: #9c2f2a;
+    --jp-soft: #f8e7e2;
+    --cn: #1d6b5e;
+    --cn-soft: #e5f2ee;
+    --gold: #a67c3d;
+    --live: #8a3d12;
+    --soon: #3d5a80;
+    --shadow: 0 10px 30px rgba(70, 42, 18, 0.06);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(1200px 500px at 10% -10%, #fff 0%, transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    font-family: "Yu Gothic UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+  header { padding: 36px 0 12px; }
+  .kicker {
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-size: 12px;
+    margin: 0 0 8px;
+  }
+  h1 {
+    font-family: "Yu Mincho", "Songti SC", "Noto Serif SC", serif;
+    font-weight: 600;
+    font-size: clamp(28px, 4vw, 46px);
+    line-height: 1.15;
+    margin: 0;
+  }
+  h1 span { color: var(--jp); }
+  h1 em { font-style: normal; color: var(--cn); }
+  .lead { max-width: 760px; color: var(--muted); line-height: 1.7; margin: 12px 0 0; }
+  .stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+  .stat, .chip, button.chip {
+    border: 1px solid var(--line);
+    background: rgba(255,250,243,.8);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font: inherit;
+    font-size: 13px;
+  }
+  .stat b { font-variant-numeric: tabular-nums; }
+  .bar {
+    position: sticky; top: 0; z-index: 5;
+    background: rgba(244,239,230,.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid transparent;
+    padding: 10px 0 12px;
+  }
+  .bar.stuck { border-bottom-color: var(--line); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .row + .row { margin-top: 8px; }
+  input[type="search"] {
+    flex: 1 1 220px;
+    min-width: 180px;
+    border: 1px solid var(--line);
+    background: white;
+    border-radius: 999px;
+    padding: 9px 14px;
+    font: inherit;
+    color: var(--ink);
+  }
+  .scroll { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .scroll::-webkit-scrollbar { display: none; }
+  .lan { margin: 8px 0 0; color: var(--cn); font-size: 13px; word-break: break-all; }
+  button.chip { cursor: pointer; }
+  button.chip.on { background: var(--ink); color: #fffaf3; border-color: var(--ink); }
+  main { padding: 8px 0 48px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  article {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+  }
+  .banner {
+    aspect-ratio: 2.28 / 1;
+    background: linear-gradient(135deg, #efe4d4, #f7f1e8 40%, #e7efe9);
+    position: relative;
+  }
+  .banner img { width: 100%; height: 100%; object-fit: cover; display: block; } .banner img + .ph { display: none; }
+  .banner .ph {
+    position: absolute; inset: 0;
+    display: flex; align-items: flex-end;
+    padding: 14px;
+    color: var(--muted);
+    font-family: "Yu Mincho", "Songti SC", serif;
+    font-size: 18px;
+    line-height: 1.35;
+  }
+  .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .pill { font-size: 12px; border-radius: 999px; padding: 3px 8px; background: #f3ebdf; color: #5c4b38; }
+  .pill.live { background: #f6d7c8; color: var(--live); }
+  .pill.soon { background: #e4ebf5; color: var(--soon); }
+  .pill.pred { background: #fff4d8; color: #8a5a12; }
+  .pill.weibo { background: #e5f2ee; color: #1d6b5e; }
+  .pill.miss { background: #eee; color: #777; }
+  h2 { font-size: 16px; line-height: 1.45; margin: 0; font-weight: 650; }
+  .cn-name { margin: 2px 0 0; color: var(--cn); font-size: 13px; line-height: 1.45; font-weight: 650; }
+  .song, .cast { color: var(--muted); font-size: 12px; margin: 0; }
+  select.chip { cursor: pointer; max-width: 100%; }
+  .times { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .time { border-radius: 12px; padding: 8px 10px; min-height: 74px; }
+  .time.jp { background: var(--jp-soft); }
+  .time.cn { background: var(--cn-soft); }
+  .time .who { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+  .time.jp .who { color: var(--jp); }
+  .time.cn .who { color: var(--cn); }
+  .time p { margin: 4px 0 0; font-size: 13px; font-variant-numeric: tabular-nums; line-height: 1.45; }
+  .lag { color: var(--muted); font-size: 12px; }
+  .empty { padding: 48px 0; color: var(--muted); text-align: center; }
+  footer { color: var(--muted); font-size: 12px; line-height: 1.7; padding-bottom: 36px; }
+  footer a { color: var(--cn); }
+  @media (max-width: 720px) {
+    .wrap { width: min(1180px, calc(100% - 16px)); }
+    header { padding: 18px 0 8px; }
+    h1 { font-size: 28px; }
+    .lead { font-size: 13px; }
+    .grid { grid-template-columns: 1fr; gap: 12px; }
+    .times { grid-template-columns: 1fr; }
+    input[type="search"] { flex: 1 1 100%; min-width: 0; font-size: 16px; }
+    .bar { padding-top: 8px; }
+    button.chip, select.chip { flex: 0 0 auto; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="kicker">Ensemble Stars!! Music</p>
+      <h1><span>日服</span> 与 <em>国服</em> 档期对照</h1>
+      <p class="lead">收录偶像梦幻祭2自开服以来的活动、个人卡池与加成卡池。日服时间为日本时间，国服时间为北京时间。标成「预测」的国服日期来自固定排期算法，运营改期时可能不准。「官方公告」是 TapTap 或官方微博助理君公告里写明的完整起止时间，不是预测。「微博核对」来自更早整理的官方微博公告。没有对上官方时间的仍标未收录，不会估算。</p>
+      <p class="lan" id="lan"></p>
+      <div class="stats" id="stats"></div>
+    </header>
+    <div class="bar" id="bar">
+      <div class="row">
+        <input id="q" type="search" placeholder="搜索活动或卡池名称、歌曲" autocomplete="off">
+        <button class="chip on" data-sort="jp">按日服时间</button>
+        <button class="chip" data-sort="cn">按国服时间</button>
+        <button class="chip on" data-order="desc">时间倒序</button>
+        <button class="chip" data-order="asc">时间正序</button>
+        <select id="chara" class="chip" aria-label="按角色筛选"></select>
+      </div>
+      <div class="row" id="types"></div>
+      <div class="row scroll" id="stars"></div>
+      <div class="row" id="years"></div>
+      <div class="row" id="states"></div>
+    </div>
+    <main>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>没有符合条件的档期。</div>
+    </main>
+    <footer>
+      日服时间与 banner 主要来自あんスタMusic攻略 wiki（Gamerch）各年活动/招募一览，并与 <a href="https://data.ensemble.moe/ja/events.json">data.ensemble.moe</a> 的多服时间表核对。已记录的国服时间来自该数据表；2026 年春季之后尚未写入数据表的国服窗口，按灰机百科 EventSummary2 的通用算法补了预测，并单独标出。部分近期条目的 banner 原页未上传，因此留空。本页为粉丝对照工具，图素版权归 Happy Elements 所有。
+    同一档期因日文名多写了「スカウト！」而被拆成两条的，已合并到带图的那一条。</footer>
+  </div>
+<script src="data.js"></script>
+<script src="details.js"></script>
+<script src="lan.js"></script>
+<script src="detail-ui.js"></script>
+<script>
+const TYPE = {
+  song: "箱活", tour: "巡演", megatour: "特别巡演", shuffle: "洗牌", special: "特别活动",
+  spotlight: "特别通告", merge: "合并活动", personal: "个人卡池",
+  bonus: "加成卡池", anniv: "纪念卡池", original: "原创卡池", other: "其他卡池", cnonly: "国服限定"
+};
+const FILTERS = [
+  ["all", "全部"],
+  ["event", "全部活动"],
+  ["song", "箱活"],
+  ["tour", "巡演"],
+  ["megatour", "特别巡演"],
+  ["shuffle", "洗牌"],
+  ["special", "特别"],
+  ["personal", "个人卡池"],
+  ["cnonly", "国服限定"],
+  ["bonus", "加成卡池"],
+  ["anniv", "纪念卡池"]
+];
+const STATES = [
+  ["all", "全部状态"],
+  ["live", "进行中"],
+  ["soon", "未开始"],
+  ["done", "已结束"]
+];
+const STARS = [
+  ["all", "全部星级"],
+  ["5", "5星"],
+  ["4", "4星"],
+  ["3", "3星"],
+  ["2", "2星"],
+  ["1", "1星"]
+];
+const eventTypes = new Set(["song", "tour", "megatour", "shuffle", "special", "spotlight", "merge"]);
+const data = (window.SCHEDULE || []).filter(x => x && x.name && (x.jpStart || x.cnStart));
+const CHAR = {};
+(window.CHARACTERS || []).forEach(c => { CHAR[c.id] = c; });
+const state = { q: "", type: "all", year: "all", phase: "all", sort: "jp", order: "desc", chara: "all", star: "all" };
+
+function when(iso) {
+  if (!iso) return null;
+  const t = new Date(iso).getTime();
+  return Number.isNaN(t) ? null : t;
+}
+function phaseOf(start, end) {
+  const a = when(start), b = when(end);
+  if (a == null) return "none";
+  const now = Date.now();
+  if (now < a) return "soon";
+  if (b != null && now > b) return "done";
+  return "live";
+}
+function fmt(iso, tz) {
+  if (!iso) return "未收录";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "未收录";
+  return new Intl.DateTimeFormat("zh-CN", {
+    timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+  }).format(d);
+}
+function lagText(item) {
+  const a = when(item.jpStart), b = when(item.cnStart);
+  if (a == null || b == null) return "";
+  const days = Math.round((b - a) / 86400000);
+  if (days === 0) return "两国同日开始";
+  return "国服较日服晚 " + days + " 天";
+}
+function matchType(item) {
+  if (state.type === "all") return true;
+  if (state.type === "event") return eventTypes.has(item.subtype);
+  if (state.type === "special") return item.subtype === "special" || item.subtype === "spotlight" || item.subtype === "merge" || item.subtype === "megatour";
+  if (state.type === "anniv") return item.subtype === "anniv" || item.subtype === "original" || item.subtype === "other";
+  return item.subtype === state.type;
+}
+function matchPhase(item) {
+  if (state.phase === "all") return true;
+  return phaseOf(item.jpStart, item.jpEnd) === state.phase || phaseOf(item.cnStart, item.cnEnd) === state.phase;
+}
+function visible() {
+  const q = state.q.trim().toLowerCase();
+  let rows = data.filter(item => {
+    if (!matchType(item) || !matchPhase(item)) return false;
+    if (state.year !== "all" && !(item.jpStart || item.cnStart || "").startsWith(state.year)) return false;
+  if (state.star !== "all") {
+    const want = Number(state.star);
+    const stars = item.stars || [];
+    if (!stars.some(n => Number(n) === want)) return false;
+  }
+    if (state.chara !== "all") {
+    if (String(state.chara).indexOf("unit:") === 0) {
+      const unit = state.chara.slice(5);
+      const ids = (window.CHARACTERS || []).filter(c => c.unit === unit || (c.groups || []).indexOf(unit) >= 0).map(c => String(c.id));
+      const itemIds = (item.chars || []).map(id => String(id));
+      if (!itemIds.some(id => ids.indexOf(id) >= 0)) return false;
+    } else if (!(item.chars || []).some(id => String(id) === state.chara)) return false;
+    }
+    if (!q) return true;
+    const cast = (item.chars || []).map(id => (CHAR[id] && CHAR[id].name) || "").join(" ");
+    return (item.name + " " + (item.cnName || "") + " " + (item.song || "") + " " + cast).toLowerCase().includes(q);
+  });
+  rows.sort((a, b) => {
+    function pick(item) {
+      if (state.sort === "cn") return when(item.cnStart) != null ? when(item.cnStart) : when(item.jpStart);
+      return when(item.jpStart) != null ? when(item.jpStart) : when(item.cnStart);
+    }
+    const av = pick(a);
+    const bv = pick(b);
+    if (av == null && bv == null) return 0;
+    if (av == null) return 1;
+    if (bv == null) return -1;
+    return state.order === "asc" ? av - bv : bv - av;
+  });
+  return rows;
+}
+function pill(cls, text) { return '<span class="pill ' + cls + '">' + text + "</span>"; }
+function card(item) {
+  const jpPhase = phaseOf(item.jpStart, item.jpEnd);
+  const cnPhase = phaseOf(item.cnStart, item.cnEnd);
+  const phaseLabel = { live: "进行中", soon: "未开始", done: "已结束", none: "" };
+  let badges = pill("", TYPE[item.subtype] || item.subtype);
+  if (jpPhase === "live" || cnPhase === "live") badges += pill("live", "有服进行中");
+  if (item.stars && item.stars.length) badges += pill("", item.stars.map(n => n + "★").join(" "));
+  if (item.cnSource === "predicted") badges += pill("pred", "国服预测");
+  else if (item.cnSource === "official") badges += pill("weibo", "官方公告"); else if (item.cnSource === "weibo") badges += pill("weibo", "微博核对");
+  else if (!item.cnStart) badges += pill("miss", "国服未收录");
+  else badges += pill("", "国服已记录");
+  const img = item.banner
+    ? '<img alt="" src="' + item.banner + '" referrerpolicy="no-referrer" onerror="this.remove()">'
+    : "";
+  const song = item.song ? '<p class="song">歌曲 ' + escapeHtml(item.song) + "</p>" : "";
+  const cnName = item.cnName ? '<p class="cn-name">' + escapeHtml(item.cnName) + "</p>" : "";
+  const castNames = (item.chars || []).map(id => CHAR[id] && CHAR[id].name).filter(Boolean);
+  const cast = castNames.length ? '<p class="cast">' + escapeHtml(castNames.join(" · ")) + "</p>" : "";
+  return '<article data-id="' + escapeHtml(item.id) + '"><div class="banner">' + img + '<div class="ph">' + escapeHtml(item.name) + '</div></div><div class="body"><div class="meta">' + badges + '</div><h2>' + escapeHtml(item.name) + "</h2>" + cnName + song + cast + '<div class="times"><div class="time jp"><div class="who">日服 JST</div><p>' + fmt(item.jpStart, "Asia/Tokyo") + "<br>至 " + fmt(item.jpEnd, "Asia/Tokyo") + '</p></div><div class="time cn"><div class="who">国服 CST</div><p>' + fmt(item.cnStart, "Asia/Shanghai") + "<br>至 " + fmt(item.cnEnd, "Asia/Shanghai") + '</p></div></div><div class="lag">' + lagText(item) + (jpPhase !== "none" ? " · 日服" + phaseLabel[jpPhase] : "") + (cnPhase !== "none" ? " · 国服" + phaseLabel[cnPhase] : "") + "</div></div></article>";
+}
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+function render() {
+  const rows = visible();
+  document.getElementById("grid").innerHTML = rows.map(card).join("");
+  document.getElementById("empty").hidden = rows.length !== 0;
+  const liveJp = data.filter(x => phaseOf(x.jpStart, x.jpEnd) === "live").length;
+  const liveCn = data.filter(x => phaseOf(x.cnStart, x.cnEnd) === "live").length;
+  document.getElementById("stats").innerHTML =
+    "<span class='stat'>收录 <b>" + data.length + "</b></span>" +
+    "<span class='stat'>有 banner <b>" + data.filter(x => x.banner).length + "</b></span>" +
+    "<span class='stat'>国服已记录 <b>" + data.filter(x => x.cnSource === "recorded").length + "</b></span>" +
+    "<span class='stat'>国服预测 <b>" + data.filter(x => x.cnSource === "predicted").length + "</b></span>" +
+    "<span class='stat'>官方公告 <b>" + data.filter(x => x.cnSource === "official").length + "</b></span>" + "<span class='stat'>微博核对 <b>" + data.filter(x => x.cnSource === "weibo").length + "</b></span>" +
+    "<span class='stat'>此刻日服进行中 <b>" + liveJp + "</b></span>" +
+    "<span class='stat'>此刻国服进行中 <b>" + liveCn + "</b></span>" +
+    "<span class='stat'>当前显示 <b>" + rows.length + "</b></span>";
+}
+function buttonRow(host, items, key) {
+  host.innerHTML = items.map(([id, label]) =>
+    '<button class="chip' + (state[key] === id ? " on" : "") + '" data-key="' + key + '" data-id="' + id + '">' + label + "</button>"
+  ).join("");
+}
+function setup() {
+  const years = Array.from(new Set(data.map(x => (x.jpStart || x.cnStart || "").slice(0, 4)))).sort();
+  buttonRow(document.getElementById("types"), FILTERS, "type");
+  buttonRow(document.getElementById("stars"), STARS, "star");
+  buttonRow(document.getElementById("years"), [["all", "全部年份"]].concat(years.map(y => [y, y + "年"])), "year");
+  buttonRow(document.getElementById("states"), STATES, "phase");
+  document.body.addEventListener("click", ev => {
+    const btn = ev.target.closest("button.chip");
+    if (!btn) return;
+    if (btn.dataset.sort) {
+      state.sort = btn.dataset.sort;
+      document.querySelectorAll("[data-sort]").forEach(el => el.classList.toggle("on", el.dataset.sort === state.sort));
+    } else if (btn.dataset.order) {
+      state.order = btn.dataset.order;
+      document.querySelectorAll("[data-order]").forEach(el => el.classList.toggle("on", el.dataset.order === state.order));
+    } else if (btn.dataset.key) {
+      state[btn.dataset.key] = btn.dataset.id;
+      btn.parentElement.querySelectorAll("button").forEach(el => el.classList.toggle("on", el === btn));
+    }
+    render();
+  });
+  const chara = document.getElementById("chara");
+  const units = [];
+  const grouped = {};
+  function addToUnit(unit, c) {
+    if (!grouped[unit]) { grouped[unit] = []; units.push(unit); }
+    if (!grouped[unit].some(x => x.id === c.id)) grouped[unit].push(c);
+  }
+  (window.CHARACTERS || []).forEach(c => {
+    addToUnit(c.unit, c);
+  });
+  ["Double Face", "五奇人"].forEach(unit => {
+    (window.CHARACTERS || []).forEach(c => {
+      if ((c.groups || []).indexOf(unit) >= 0) addToUnit(unit, c);
+    });
+  });
+  const unitLabel = { "Double Face": "Double Face（DF，已解散）", "五奇人": "五奇人", "教师": "教师" };
+  chara.innerHTML = '<option value="all">全部角色</option>' + units.map(unit =>
+    '<optgroup label="' + escapeHtml(unitLabel[unit] || unit) + '"><option value="unit:' + escapeHtml(unit) + '">全员</option>' + grouped[unit].map(c =>
+      '<option value="' + c.id + '">' + escapeHtml(c.name) + '</option>'
+    ).join("") + '</optgroup>'
+  ).join("");
+  chara.addEventListener("change", ev => { state.chara = ev.target.value; render(); });
+  document.getElementById("q").addEventListener("input", ev => { state.q = ev.target.value; render(); });
+  const lan = document.getElementById("lan");
+  const host = location.hostname;
+  const onLocal = host === 'localhost' || host === '127.0.0.1' || /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[0-1])\.)/.test(host);
+  if (onLocal && window.LAN_URLS && window.LAN_URLS.length && lan) {
+    lan.textContent = "手机连同一 Wi-Fi 后打开 " + window.LAN_URLS.join("  ");
+  }
+  if (onLocal && window.SHARE_URL && lan) {
+    lan.textContent = (lan.textContent ? lan.textContent + "。 " : "") + "分享给别人（不限 Wi-Fi）：" + window.SHARE_URL;
+  }
+  const bar = document.getElementById("bar");
+  new IntersectionObserver(([e]) => bar.classList.toggle("stuck", e.intersectionRatio < 1), { threshold: [1] }).observe(document.querySelector("header"));
+  render();
+}
+setup();
+</script>
+</body>
+</html>
