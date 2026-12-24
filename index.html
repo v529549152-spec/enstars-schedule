@@ -587,7 +587,7 @@ function setup() {
   }, true);
   const years = Array.from(new Set(data.flatMap(x => [x.jpStart, x.cnStart].filter(Boolean).map(t => t.slice(0,4))))).sort();
   buttonRow(byId("types"),FILTERS,"type","分类");
-  byId("types").insertAdjacentHTML("beforeend",'<a id="vk-library" class="chip" style="text-decoration:none;color:#8c284c;background:#fff4f7;border-color:#dcb7c0;font-weight:650" href="valkyrie.html">Valkyrie 剧情 <span aria-hidden="true">›</span></a>');
+  byId("types").insertAdjacentHTML("beforeend",'<a id="vk-library" class="chip" style="text-decoration:none;color:#8c284c;background:#fff4f7;border-color:#dcb7c0;font-weight:650" href="valkyrie.html?v=2">Valkyrie 剧情 <span aria-hidden="true">›</span></a>');
   byId("vk-library").addEventListener("click",()=>{try{sessionStorage.setItem("vk-back",location.href)}catch{}});
   for(const [parent,[title,subs]] of Object.entries(GROUPS)){
     const row=document.createElement("div");
