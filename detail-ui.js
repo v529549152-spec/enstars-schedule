@@ -1,6 +1,6 @@
 (function () {
   const TYPE = {
-    song: "箱活", tour: "巡演", megatour: "特别巡演", shuffle: "洗牌", special: "特别活动",
+    song: "箱活", tour: "巡演", megatour: "特别巡演", shuffle: "洗牌", festival: "纪念音乐节", fusion: "FUSION LIVE", campaign: "主题活动", special: "大型企划",
     spotlight: "特别通告", merge: "合并活动", personal: "个人卡池",
     bonus: "加成卡池", anniv: "纪念卡池", original: "原创卡池", other: "其他卡池", cnonly: "国服限定"
   };
@@ -11,6 +11,7 @@
   }
   function fmt(iso, tz) {
     if (!iso) return "未收录";
+    if (iso.length === 10) return iso.replaceAll("-", "/");
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return "未收录";
     return new Intl.DateTimeFormat("zh-CN", {
@@ -19,6 +20,9 @@
     }).format(d);
   }
   const lookup = new Map(window.SCHEDULE.map(item => [item.id, item]));
+  for (const item of window.SCHEDULE) {
+    for (const id of item.legacyIds || []) lookup.set(id,item);
+  }
   const root = document.createElement("dialog");
   root.id = "detail";
   root.setAttribute("aria-labelledby", "detail-title");
@@ -49,6 +53,12 @@
     #detail summary{cursor:pointer;color:var(--cn);font-weight:600;padding:5px 0}
     #detail ol{padding-left:26px}
     #detail a{color:var(--cn);font-size:13px;text-underline-offset:3px}
+    #detail .related{max-width:100%;background:#ece5d7;color:#65451e;font-weight:600;padding:8px 14px;margin:5px 0 10px;text-align:left}
+    #detail .notice-image{width:100%;max-height:460px;overflow:hidden;display:block;background:#f4ede2;cursor:zoom-in;padding:0;border-radius:12px}
+    #detail .notice-image img{width:100%;display:block}
+    #zoom.long{overflow:auto}
+    #zoom.long img{max-height:none;width:min(95vw,950px)}
+    #zoom.long button{position:sticky;top:0}
     #detail .cardgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
     #detail .mini{border:1px solid #e3d8c8;border-radius:14px;padding:10px;background:white;min-width:0}
     #detail .star{color:#a15125;font-size:12px;white-space:nowrap}
@@ -105,12 +115,17 @@
   }, true);
   function show(item) {
     const info = window.DETAILS?.[item.id];
-    if (!info?.cards?.length) {
+    if (!info?.cards?.length && !info?.activityImage) {
       sheet.innerHTML = '<button class="close" type="button">关闭</button><h3 id="detail-title">' + esc(item.name) + '</h3><p>详情数据加载失败，请重新载入。</p><button type="button" id="retry">重新载入</button>';
       sheet.querySelector("#retry").onclick = () => location.reload();
     } else {
       const cards = info.cards;
-      const people = [...new Set(cards.map(c => c.who))];
+      const pool = lookup.get(item.shuffleScout);
+      const companion = lookup.get(item.shuffleEvent || item.otherPart);
+      const scouts = window.DETAILS?.[pool?.id]?.cards || [];
+      const total = cards.length + scouts.length;
+      const people = [...new Set(total ? [...cards,...scouts].map(c => c.who) : (item.chars || []).map(id => CHAR[id]?.name).filter(Boolean))];
+      const jump = (x, label) => '<button type="button" class="related" data-related="' + esc(x.id) + '">' + esc(label + " · " + (x.cnName || x.name)) + ' →</button>';
       const title = info.storyTitle;
       const search = "https://search.bilibili.com/all?keyword=" + encodeURIComponent("偶像梦幻祭2 " + (item.cnName || title || item.name) + " 剧情");
       const episodes = info.episodes || [];
@@ -122,26 +137,30 @@
         ${info.source ? '<a href="' + esc(info.source) + '" target="_blank" rel="noopener noreferrer">' + esc(info.sourceLabel || "国服公告") + ' ↗</a>　' : ""}
         ${info.related ? '<a href="' + esc(info.related[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(info.related[0]) + ' ↗</a>　' : ""}
         <a href="${esc(search)}" target="_blank" rel="noopener noreferrer">在哔哩哔哩搜索相关剧情 ↗</a></section>`;
-      const gallery = cards.map((c, i) => `<div class="mini${c.id >= 90000 && !c.posterY ? " wide" : ""}">
+      const gallery = list => list.map((c, i) => `<div class="mini${c.id >= 90000 && !c.posterY ? " wide" : ""}">
         <strong>${esc(c.who)}</strong> <span class="star">${"★".repeat(c.rarity)}</span>
         <p class="note">${esc(c.title)}${c.jpTitle ? " · " + esc(c.jpTitle) : ""}</p><div class="faces">${face(c,false,i < 6)}${face(c,true,i < 6)}</div>
         ${c.page ? '<a href="https://gamerch.com/ensemble-star-music/' + esc(c.page) + '" target="_blank" rel="noopener noreferrer">卡片资料 ↗</a>' : ""}
         </div>`).join("");
       const time = (label,start,end,tz) => start ? '<p class="note">' + label + '　' + esc(fmt(start,tz)) + (end ? " 至 " + esc(fmt(end,tz)) : " 上线") + '</p>' : "";
       const songs = [...new Set([item.song,...(info.mv || [])].filter(Boolean))];
-      sheet.innerHTML = `<div class="toolbar"><span>${esc(item.anniversary ? item.anniversary + "限定卡池" : TYPE[item.subtype] || item.subtype)}${item.cnTheme ? " · " + esc(item.cnTheme) : ""} · ${cards.length} 张角色卡</span><button class="close" type="button" id="detail-close">关闭</button></div>
+      sheet.innerHTML = `<div class="toolbar"><span>${esc(item.anniversary ? item.anniversary + "限定卡池" : TYPE[item.subtype] || item.subtype)}${item.cnTheme ? " · " + esc(item.cnTheme) : ""}${total ? " · " + total + " 张角色卡" : ""}</span><button class="close" type="button" id="detail-close">关闭</button></div>
         <h3 id="detail-title">${esc(item.name)}</h3>
         ${item.cnName && item.cnName !== item.name ? '<p class="translation">' + esc(item.cnName) + "</p>" : ""}
-        <section><h4>登场偶像</h4><p>${esc(people.join(" · "))}</p></section>
+        ${companion ? jump(companion,item.shuffleEvent ? "查看洗牌活动" : "查看另一篇") : ""}
+        ${people.length ? '<section><h4>登场偶像' + (item.shuffleUnit ? ' · ' + esc(item.shuffleUnit) : '') + '</h4><p>' + esc(people.join(" · ")) + '</p></section>' : ""}
         ${story}
-        <section><h4>角色卡 · 点击放大</h4><div class="cardgrid">${gallery}</div></section>
-        <section><h4>时间</h4>${item.jpDate ? '<p class="note">日服 JST　' + esc(item.jpDate) + ' 上线</p>' : time("日服 JST",item.jpStart,item.jpEnd,"Asia/Tokyo")}${item.cnSource === "pending" ? '<p class="note">国服 CST　待公告</p>' : item.cnSource === "release" ? '<p class="note">国服 CST　' + esc(item.cnStart) + ' 上线，结束时间待核实</p>' : time(item.cnSource === "predicted" ? "国服预测 CST" : "国服 CST",item.cnStart,item.cnEnd,"Asia/Shanghai")}</section>
+        ${cards.length ? '<section><h4>' + (pool ? '活动奖励' : item.shuffleEvent ? '洗牌招募' : '角色卡') + ' · 点击放大</h4><div class="cardgrid">' + gallery(cards) + '</div></section>' : ""}
+        ${info.activityImage ? '<section><h4>活动公告图 · 点击查看长图</h4><button type="button" data-zoom class="notice-image"><img src="' + esc(info.activityImage) + '" alt="' + esc(item.name) + '"></button></section>' : ""}
+        <section><h4>${pool ? "活动时间" : "时间"}</h4>${item.jpDate ? '<p class="note">日服 JST　' + esc(item.jpDate) + ' 上线</p>' : time("日服 JST",item.jpStart,item.jpEnd,"Asia/Tokyo")}${item.cnSource === "pending" ? '<p class="note">国服 CST　待公告</p>' : item.cnSource === "release" ? '<p class="note">国服 CST　' + esc(item.cnStart) + ' 上线，结束时间待核实</p>' : time(item.cnSource === "predicted" ? "国服预测 CST" : "国服 CST",item.cnStart,item.cnEnd,"Asia/Shanghai")}</section>
+        ${item.personalPeriod ? '<p class="note">首次登录后开始计时，每轮可研修20天。</p>' : ""}
+        ${pool ? '<section><h4>配套招募 · 招募获取</h4>' + jump(pool,"查看卡池") + time("日服 JST",pool.jpStart,pool.jpEnd,"Asia/Tokyo") + time("国服 CST",pool.cnStart,pool.cnEnd,"Asia/Shanghai") + '<div class="cardgrid">' + gallery(scouts) + '</div></section>' : ""}
         ${info.outfits?.length ? '<section><h4>服装</h4><p>' + esc(info.outfits.join(" · ")) + '</p></section>' : ""}
         ${songs.length ? '<section><h4>活动曲 / SPP</h4><p>' + esc(songs.join(" · ")) + '</p></section>' : ""}
         ${[item.banner,item.kv].filter(Boolean).map(src => '<section><img class="extra-img" loading="lazy" data-zoom src="' + esc(src) + '" alt="' + esc(item.name) + '"></section>').join("")}`;
     }
     document.body.classList.add("detail-open");
-    root.showModal();
+    if (!root.open) root.showModal();
     sheet.scrollTop = 0;
   }
   root.addEventListener("close", () => {
@@ -151,6 +170,8 @@
   });
   root.addEventListener("click", ev => {
     if (ev.target === root || ev.target.closest(".close")) return root.close();
+    const related = ev.target.closest("[data-related]");
+    if (related && lookup.has(related.dataset.related)) return show(lookup.get(related.dataset.related));
     const im = ev.target.closest("img[data-zoom]");
     const image = im || ev.target.closest("button[data-zoom]")?.querySelector("img");
     if (!image?.naturalWidth) return;
@@ -162,7 +183,9 @@
     }
     zoom.children[1].replaceWith(big);
     zoom.querySelector("p").textContent = image.alt;
+    zoom.classList.toggle("long", !!image.closest(".notice-image"));
     zoom.showModal();
+    zoom.scrollTop = 0;
   });
   zoom.addEventListener("click", () => zoom.close());
   document.addEventListener("click", ev => {

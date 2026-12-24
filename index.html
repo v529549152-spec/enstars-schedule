@@ -159,9 +159,10 @@
     <header>
       <p class="kicker">Ensemble Stars!! Music</p>
       <h1><span>日服</span> 与 <em>国服</em> 档期对照</h1>
-      <p class="lead">收录偶像梦幻祭2的活动与卡池，包括周年限定和国服原创内容。日服时间为日本时间，国服时间为北京时间。标成「预测」的国服日期来自固定排期算法，运营改期时可能不准。「官方公告」表示能从官方发布的公告中核实起止时间。「微博核对」来自更早整理的官方微博公告。「已核对上线日」只显示有记录的国服日期。「国服待公告」表示尚未找到国服排期。</p>
+      <p class="lead">收录偶像梦幻祭2的活动与卡池，包括周年限定和国服原创内容。日服时间为日本时间，国服时间为北京时间。标成「预测」的国服日期根据相邻场次和配套招募推算，运营改期时可能不准。「官方公告」表示能从官方发布的公告中核实起止时间。「微博核对」来自更早整理的官方微博公告。「已核对上线日」只显示有记录的国服日期。「国服待公告」表示尚未找到国服排期。</p>
       <p class="lan" id="lan"></p>
       <div class="stats" id="stats"></div>
+    <p id="shuffle-note" class="lead" hidden>每期洗牌汇总活动奖励和配套招募。点开可分别查看卡面、故事与获取时间。年份跟随上方选择的日服或国服时间。</p>
     <p id="anniversary-note" class="lead" hidden>这里收录日服周年招募及其国服排期。国服原创周年池请在「国服限定」中查看。</p>
     </header>
     <div class="bar" id="bar">
@@ -183,16 +184,16 @@
       <div class="empty" id="empty" hidden>没有符合条件的档期。</div>
     </main>
     <footer>
-      日服时间与 banner 主要来自あんスタMusic攻略 wiki（Gamerch）各年活动/招募一览，并与 <a href="https://data.ensemble.moe/ja/events.json">data.ensemble.moe</a> 的多服时间表核对。已记录的国服时间来自该数据表；2026 年春季之后尚未写入数据表的国服窗口，按灰机百科 EventSummary2 的通用算法补了预测，并单独标出。角色卡和章节目录参考 <a href="https://gamerch.com/ensemble-star-music/957030">Gamerch</a>、<a href="https://data.ensemble.moe/ja/cards.json">Ensemble.moe</a> 和 Enstars.link。剧情简介参考日服公告及<a href="https://www.taptap.cn/app/183321/topic?type=official">国服公告</a>，未收录逐章正文。本页为粉丝对照工具，图素版权归 Happy Elements 所有。
+      日服时间与 banner 主要来自あんスタMusic攻略 wiki（Gamerch）各年活动/招募一览，并与 <a href="https://data.ensemble.moe/ja/events.json">data.ensemble.moe</a> 的多服时间表核对。国服日期也参考了国服公告和<a href="https://moegirl.uk/index.php?title=偶像梦幻祭/历届活动形式&amp;variant=zh">历届活动记录</a>。缺少正式日程的部分国服档期，按灰机百科 EventSummary2 的通用算法补了预测，并单独标出。角色卡和章节目录参考 <a href="https://gamerch.com/ensemble-star-music/957030">Gamerch</a>、<a href="https://data.ensemble.moe/ja/cards.json">Ensemble.moe</a> 和 Enstars.link。剧情简介参考日服公告及<a href="https://www.taptap.cn/app/183321/topic?type=official">国服公告</a>，未收录逐章正文。本页为粉丝对照工具，图素版权归 Happy Elements 所有。
     同一档期因日文名多写了「スカウト！」而被拆成两条的，已合并到带图的那一条。</footer>
   </div>
-<script src="data.js?v=20261224-anniv7"></script>
-<script src="details.js?v=20261224-anniv7"></script>
+<script src="data.js?v=20261224-events9"></script>
+<script src="details.js?v=20261224-events9"></script>
 <script src="lan.js"></script>
-<script src="detail-ui.js?v=20261224-anniv7"></script>
+<script src="detail-ui.js?v=20261224-events9"></script>
 <script>
 const TYPE = {
-  song: "箱活", tour: "巡演", megatour: "特别巡演", shuffle: "洗牌", special: "特别活动",
+  song: "箱活", tour: "巡演", megatour: "特别巡演", shuffle: "洗牌", festival: "纪念音乐节", fusion: "FUSION LIVE", campaign: "主题活动", special: "大型企划",
   spotlight: "特别通告", merge: "合并活动", personal: "个人卡池",
   bonus: "加成卡池", anniv: "纪念卡池", original: "原创卡池", other: "其他卡池", cnonly: "国服限定"
 };
@@ -203,6 +204,12 @@ const FILTERS = [
   ["tour", "巡演"],
   ["megatour", "特别巡演"],
   ["shuffle", "洗牌"],
+  ["shuffleScout", "洗牌招募"],
+  ["festival", "纪念音乐节"],
+  ["fusion", "FUSION LIVE"],
+  ["spotlight", "特别通告"],
+  ["campaign", "联动与主题活动"],
+  ["special", "大型企划"],
   ["anniversary", "周年限定卡池"],
   ["personal", "个人卡池"],
   ["cnonly", "国服限定"],
@@ -223,7 +230,6 @@ const STARS = [
   ["2", "2星"],
   ["1", "1星"]
 ];
-const eventTypes = new Set(["song", "tour", "megatour", "shuffle", "special", "spotlight", "merge"]);
 const data = (window.SCHEDULE || []).filter(x => x && x.name && (x.jpStart || x.cnStart));
 const CHAR = {};
 (window.CHARACTERS || []).forEach(c => { CHAR[c.id] = c; });
@@ -237,7 +243,7 @@ function when(iso) {
 function phaseOf(start, end) {
   // A release date without a closing time does not describe an ongoing pool.
   if (start?.length === 10 && !end) return "none";
-  const a = when(start), b = when(end);
+  const a = when(start?.length === 10 ? start + "T00:00:00+08:00" : start), b = when(end?.length === 10 ? end + "T23:59:59+08:00" : end);
   if (a == null) return "none";
   const now = Date.now();
   if (now < a) return "soon";
@@ -246,6 +252,7 @@ function phaseOf(start, end) {
 }
 function fmt(iso, tz) {
   if (!iso) return "未收录";
+    if (iso.length === 10) return iso.replaceAll("-", "/");
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "未收录";
   return new Intl.DateTimeFormat("zh-CN", {
@@ -263,7 +270,9 @@ function lagText(item) {
 }
 function matchType(item) {
   if (state.type === "all") return true;
-  if (state.type === "event") return eventTypes.has(item.subtype) || !!item.cnActivity;
+  if (state.type === "event") return item.bucket === "ev";
+  if (state.type === "shuffleScout") return !!item.shuffleEvent;
+  if (item.eventGroup === state.type) return true;
   if (state.type === "anniversary") return item.subtype === "anniv" && !!item.anniversary;
   if (state.type === "anniv") return !item.anniversary && ["anniv", "original", "other"].includes(item.subtype);
   return item.subtype === state.type;
@@ -272,13 +281,20 @@ function matchPhase(item) {
   if (state.phase === "all") return true;
   return phaseOf(item.jpStart, item.jpEnd) === state.phase || phaseOf(item.cnStart, item.cnEnd) === state.phase;
 }
+function scheduleDate(item) {
+  return (state.sort === "cn" ? item.cnStart || item.jpStart : item.jpStart || item.cnStart) || "";
+}
 function visible() {
   const q = state.q.trim().toLowerCase();
   let rows = data.filter(item => {
     if (!matchType(item) || !matchPhase(item)) return false;
-    if (state.year !== "all" && !(item.jpStart || item.cnStart || "").startsWith(state.year)) return false;
+    if (state.year !== "all" && !scheduleDate(item).startsWith(state.year)) return false;
     const detail = window.DETAILS?.[item.id];
-    const cards = detail?.cards || [];
+    const paired = window.DETAILS?.[item.shuffleScout];
+    const cards = [...(detail?.cards || []), ...(paired?.cards || [])];
+    if (!cards.length && detail?.activityImage) {
+      for (const cid of item.chars || []) cards.push({cid, who: CHAR[cid]?.name});
+    }
     const matches = cards.filter(c => {
       if (state.star !== "all" && c.rarity !== Number(state.star)) return false;
       if (state.chara === "all") return true;
@@ -290,7 +306,7 @@ function visible() {
     if (!q) return true;
     const labels = [item.name, item.cnName, item.song, detail?.storyTitle, item.anniversary, item.cnTheme,
       item.anniversary && "周年限定卡池", item.subtype === "cnonly" && "国限 国服限定",
-      ...(item.aliases || []), ...matches.flatMap(c => [c.who, c.title, c.jpTitle])];
+      ...(item.aliases || []), ...matches.flatMap(c => [c.who, CHAR[c.cid]?.cnFull, c.title, c.jpTitle])];
     const haystack = labels.filter(Boolean).join(" ").toLowerCase();
     return q.split(/\s+/).every(word => haystack.includes(word));
   });
@@ -314,6 +330,9 @@ function card(item, index) {
   const cnPhase = phaseOf(item.cnStart, item.cnEnd);
   const phaseLabel = { live: "进行中", soon: "未开始", done: "已结束", none: "" };
   let badges = pill("", item.anniversary ? item.anniversary + "限定卡池" : TYPE[item.subtype] || item.subtype);
+  if (item.shuffleUnit) badges += pill("", escapeHtml(item.shuffleUnit));
+  if (item.shuffleEvent) badges += pill("", "洗牌招募");
+  if (item.eventGroup === "spotlight" && item.subtype !== "spotlight") badges += pill("", "特别通告");
   if (item.cnTheme) badges += pill("", escapeHtml(item.cnTheme));
   if (item.cnActivity && item.subtype === "cnonly") badges += pill("", "活动");
   if (jpPhase === "live" || cnPhase === "live") badges += pill("live", "有服进行中");
@@ -326,7 +345,7 @@ function card(item, index) {
   else badges += pill("", "国服已记录");
   const extra = window.DETAILS && window.DETAILS[item.id];
   const cards = extra?.cards || [];
-  const isCN = item.subtype === "cnonly";
+  const isCN = item.subtype === "cnonly" || item.cnScheduleOnly;
   const strip = !item.banner && !isCN && !item.cnActivity && cards.length > 0;
   const coverClass = strip ? " faces-strip" : item.poster ? " cn-art poster" : isCN || item.cnActivity ? " cn-art" : "";
   const picture = (src, name, fallback) => '<img loading="' + (index < 6 ? 'eager' : 'lazy') + '" decoding="async" alt="' + escapeHtml(name) + '" src="' + escapeHtml(src) + '" data-backup="' + escapeHtml(fallback || "") + '" referrerpolicy="no-referrer">';
@@ -338,7 +357,7 @@ function card(item, index) {
   const castNames = (item.chars || []).map(id => CHAR[id] && CHAR[id].name).filter(Boolean);
   const cast = castNames.length ? '<p class="cast">' + escapeHtml(castNames.join(" · ")) + "</p>" : "";
   const dateBlock = (type, label, start, end, zone) => '<div class="time ' + type + '"><div class="who">' + label + '</div><p>' + fmt(start, zone) + (end ? '<br>至 ' + fmt(end, zone) : '') + '</p></div>';
-  const cnTime = item.cnSource === "pending" || item.cnSource === "release"
+  const cnTime = item.personalPeriod ? dateBlock("cn","国服 CST · 每轮20天",item.cnStart,null,"Asia/Shanghai") : item.cnSource === "pending" || item.cnSource === "release"
     ? '<div class="time cn"><div class="who">国服 CST</div><p>' +
       (item.cnSource === "pending" ? "待公告" : escapeHtml(item.cnStart) + " 上线<br>结束时间待核实") + "</p></div>"
     : dateBlock("cn","国服 CST",item.cnStart,item.cnEnd,"Asia/Shanghai");
@@ -350,6 +369,7 @@ function escapeHtml(s) {
 }
 function render() {
   const rows = visible();
+  document.getElementById("shuffle-note").hidden = !["shuffle", "shuffleScout"].includes(state.type);
   document.getElementById("anniversary-note").hidden = state.type !== "anniversary";
   document.getElementById("grid").innerHTML = rows.map(card).join("");
   document.getElementById("empty").hidden = rows.length !== 0;
@@ -379,8 +399,15 @@ function setup() {
       im.dataset.backup = "";
     } else im.remove();
   }, true);
-  const years = Array.from(new Set(data.map(x => (x.jpStart || x.cnStart || "").slice(0, 4)))).sort();
-  const requested = new URLSearchParams(location.search).get("type");
+  const years = Array.from(new Set(data.flatMap(x => [x.jpStart, x.cnStart].filter(Boolean).map(t => t.slice(0,4))))).sort();
+  const params = new URLSearchParams(location.search);
+  const requested = params.get("type");
+  if (params.get("sort") === "cn") {
+    state.sort = "cn";
+    document.querySelectorAll("[data-sort]").forEach(el => el.classList.toggle("on", el.dataset.sort === state.sort));
+  }
+  if (years.includes(params.get("year"))) state.year = params.get("year");
+  state.q = document.getElementById("q").value = params.get("q") || "";
   if (FILTERS.some(([id]) => id === requested)) state.type = requested;
   buttonRow(document.getElementById("types"), FILTERS, "type");
   buttonRow(document.getElementById("stars"), STARS, "star");
@@ -419,7 +446,7 @@ function setup() {
   const unitLabel = { "Double Face": "Double Face（DF，已解散）", "五奇人": "五奇人", "教师": "教师" };
   chara.innerHTML = '<option value="all">全部角色</option>' + units.map(unit =>
     '<optgroup label="' + escapeHtml(unitLabel[unit] || unit) + '"><option value="unit:' + escapeHtml(unit) + '">全员</option>' + grouped[unit].map(c =>
-      '<option value="' + c.id + '">' + escapeHtml(c.name) + '</option>'
+      '<option value="' + c.id + '">' + escapeHtml(c.cnFull ? c.name + " · " + c.cnFull : c.name) + '</option>'
     ).join("") + '</optgroup>'
   ).join("");
   chara.addEventListener("change", ev => { state.chara = ev.target.value; render(); });
