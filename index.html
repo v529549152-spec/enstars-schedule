@@ -179,10 +179,10 @@
       日服时间与 banner 主要来自あんスタMusic攻略 wiki（Gamerch）各年活动/招募一览，并与 <a href="https://data.ensemble.moe/ja/events.json">data.ensemble.moe</a> 的多服时间表核对。已记录的国服时间来自该数据表；2026 年春季之后尚未写入数据表的国服窗口，按灰机百科 EventSummary2 的通用算法补了预测，并单独标出。部分近期条目的 banner 原页未上传，因此留空。本页为粉丝对照工具，图素版权归 Happy Elements 所有。
     同一档期因日文名多写了「スカウト！」而被拆成两条的，已合并到带图的那一条。</footer>
   </div>
-<script src="data.js"></script>
-<script src="details.js"></script>
+<script src="data.js?v=20261224f"></script>
+<script src="details.js?v=20261224f"></script>
 <script src="lan.js"></script>
-<script src="detail-ui.js"></script>
+<script src="detail-ui.js?v=20261224f"></script>
 <script>
 const TYPE = {
   song: "箱活", tour: "巡演", megatour: "特别巡演", shuffle: "洗牌", special: "特别活动",
@@ -315,7 +315,7 @@ function card(item) {
   const art = item.banner || "";
   const artFull = item.banner || "";
   const img = art
-    ? '<img alt="" src="' + art + '" data-full="' + artFull + '" referrerpolicy="no-referrer" onerror="if(!this.dataset.step&&this.dataset.full){this.dataset.step=1;this.src=this.dataset.full}else{this.remove()}">'
+    ? '<img alt="" src="' + art + '" data-full="' + artFull + '" referrerpolicy="no-referrer" onload="if(this.naturalWidth&&this.naturalHeight&&this.naturalWidth/this.naturalHeight<1.45)this.remove()" onerror="this.remove()">'
     : "";
   const song = item.song ? '<p class="song">歌曲 ' + escapeHtml(item.song) + "</p>" : "";
   const cnName = item.cnName ? '<p class="cn-name">' + escapeHtml(item.cnName) + "</p>" : "";
