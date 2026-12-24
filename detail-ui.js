@@ -119,7 +119,7 @@
         ${info.story ? "<p>" + esc(info.story) + "</p>" : ""}
         ${episodes.length ? '<details><summary>章节目录 · ' + episodes.length + ' 话</summary><ol>' + episodes.map(t => "<li>" + esc(t) + "</li>").join("") + "</ol></details>" : ""}
         ${!title && !info.story && !episodes.length ? '<p class="note">暂无可核实的关联剧情。</p>' : ""}
-        ${info.source ? '<a href="' + esc(info.source) + '" target="_blank" rel="noopener noreferrer">国服公告 ↗</a>　' : ""}
+        ${info.source ? '<a href="' + esc(info.source) + '" target="_blank" rel="noopener noreferrer">' + esc(info.sourceLabel || "国服公告") + ' ↗</a>　' : ""}
         ${info.related ? '<a href="' + esc(info.related[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(info.related[0]) + ' ↗</a>　' : ""}
         <a href="${esc(search)}" target="_blank" rel="noopener noreferrer">在哔哩哔哩搜索相关剧情 ↗</a></section>`;
       const gallery = cards.map((c, i) => `<div class="mini${c.id >= 90000 && !c.posterY ? " wide" : ""}">
@@ -129,13 +129,13 @@
         </div>`).join("");
       const time = (label,start,end,tz) => start ? '<p class="note">' + label + '　' + esc(fmt(start,tz)) + (end ? " 至 " + esc(fmt(end,tz)) : " 上线") + '</p>' : "";
       const songs = [...new Set([item.song,...(info.mv || [])].filter(Boolean))];
-      sheet.innerHTML = `<div class="toolbar"><span>${esc(item.anniversary ? item.anniversary + "限定卡池" : TYPE[item.subtype] || item.subtype)} · ${cards.length} 张角色卡</span><button class="close" type="button" id="detail-close">关闭</button></div>
+      sheet.innerHTML = `<div class="toolbar"><span>${esc(item.anniversary ? item.anniversary + "限定卡池" : TYPE[item.subtype] || item.subtype)}${item.cnTheme ? " · " + esc(item.cnTheme) : ""} · ${cards.length} 张角色卡</span><button class="close" type="button" id="detail-close">关闭</button></div>
         <h3 id="detail-title">${esc(item.name)}</h3>
         ${item.cnName && item.cnName !== item.name ? '<p class="translation">' + esc(item.cnName) + "</p>" : ""}
         <section><h4>登场偶像</h4><p>${esc(people.join(" · "))}</p></section>
         ${story}
         <section><h4>角色卡 · 点击放大</h4><div class="cardgrid">${gallery}</div></section>
-        <section><h4>时间</h4>${item.jpDate ? '<p class="note">日服 JST　' + esc(item.jpDate) + ' 上线</p>' : time("日服 JST",item.jpStart,item.jpEnd,"Asia/Tokyo")}${time(item.cnSource === "predicted" ? "国服预测 CST" : "国服 CST",item.cnStart,item.cnEnd,"Asia/Shanghai")}</section>
+        <section><h4>时间</h4>${item.jpDate ? '<p class="note">日服 JST　' + esc(item.jpDate) + ' 上线</p>' : time("日服 JST",item.jpStart,item.jpEnd,"Asia/Tokyo")}${item.cnSource === "pending" ? '<p class="note">国服 CST　待公告</p>' : item.cnSource === "release" ? '<p class="note">国服 CST　' + esc(item.cnStart) + ' 上线，结束时间待核实</p>' : time(item.cnSource === "predicted" ? "国服预测 CST" : "国服 CST",item.cnStart,item.cnEnd,"Asia/Shanghai")}</section>
         ${info.outfits?.length ? '<section><h4>服装</h4><p>' + esc(info.outfits.join(" · ")) + '</p></section>' : ""}
         ${songs.length ? '<section><h4>活动曲 / SPP</h4><p>' + esc(songs.join(" · ")) + '</p></section>' : ""}
         ${[item.banner,item.kv].filter(Boolean).map(src => '<section><img class="extra-img" loading="lazy" data-zoom src="' + esc(src) + '" alt="' + esc(item.name) + '"></section>').join("")}`;
