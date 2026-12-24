@@ -311,8 +311,8 @@ function card(item) {
   else badges += pill("", "国服已记录");
   const extra = window.DETAILS && window.DETAILS[item.id];
   const lead = extra && extra.cards && extra.cards.slice().sort((a, b) => (b.rarity || 0) - (a.rarity || 0))[0];
-  const art = item.banner || (lead && (lead.thumb || lead.img)) || "";
-  const artFull = item.banner || (lead && (lead.img || lead.thumb)) || art;
+  const art = item.banner || "";
+  const artFull = item.banner || "";
   const img = art
     ? '<img alt="" src="' + art + '" data-full="' + artFull + '" referrerpolicy="no-referrer" onerror="if(!this.dataset.step&&this.dataset.full){this.dataset.step=1;this.src=this.dataset.full}else{this.remove()}">'
     : "";
