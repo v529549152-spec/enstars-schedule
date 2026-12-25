@@ -73,7 +73,7 @@ body:has(#viewer[open]){overflow:hidden}#viewer{width:min(840px,98vw);max-width:
 @media(max-width:940px){.vk-hub .portraits{opacity:.55;width:42%}.vk-hub .portraits img{right:-59%;height:119%}.vk-hub .portraits img+img{right:-5%}.vk-sub{width:85%}.site-sections .section-link{padding:16px}.vk-hub{padding:12px 13px}.site-sections .section-name .line{display:block}}
 @media(max-width:690px){.site-sections{width:calc(100% - 20px);gap:7px;padding-top:12px;grid-template-columns:.93fr 1.07fr!important}.site-sections .section-link{padding:12px 10px;gap:6px;border-radius:12px}.vk-hub{padding:10px 7px;gap:8px;border-radius:12px}.vk-sub{width:100%;gap:4px}.vk-sub a{min-height:34px;font-size:13px;padding:4px 0;border-radius:7px}.vk-sub svg,.vk-hub .portraits,.site-sections .direction{display:none}.vk-home .section-name{font-size:clamp(22px,6vw,30px)}.site-sections .vk-home{gap:5px;align-self:center}.vk-home svg{width:18px;height:18px}.site-sections .schedule .section-name{font-size:clamp(16px,4.7vw,23px)}.site-sections .eyebrow{font-size:10px}.site-sections .eyebrow svg{width:14px;height:14px}}
 .vk-page-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0}
-</style><script defer src="music/player.js?v=voice33"></script><style id="adam-nav-css">.site-sections{width:min(1360px,calc(100% - 32px));grid-template-columns:.92fr 1.12fr 1.12fr!important;gap:12px}
+</style><script defer src="music/player.js?v=units34"></script><style id="adam-nav-css">.site-sections{width:min(1360px,calc(100% - 32px));grid-template-columns:.92fr 1.12fr 1.12fr!important;gap:12px}
 .site-sections .schedule{padding:17px 18px;align-items:flex-start}
 .site-sections .schedule .section-name{font-size:clamp(20px,2.15vw,29px)}
 .site-sections .vk-hub{padding:13px 16px;gap:9px}
@@ -109,21 +109,88 @@ body.adam-page{--wine:#813d2b;--accent:#813d2b}
 .site-sections .adam-hub .portraits img{height:205%;top:-18%}
 .site-sections .adam-hub .portraits img+img{height:196%;top:-15%}
 }
+
+.site-sections{--unit-gap:12px;--half:calc((100% - var(--unit-gap))/2);display:block;position:relative;max-width:1180px;width:calc(100% - 32px);padding:0;margin:22px auto 0}
+.site-sections .unit-archive{padding:0;margin:0;border:0;background:none}
+.site-sections .section-link{width:var(--half);box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;height:92px;padding:12px 21px;cursor:pointer}
+.site-sections .schedule{position:absolute;top:0;left:0}
+.site-sections .section-link .section-name{font-size:clamp(22px,2.5vw,28px);line-height:1.26}
+.site-sections .section-link .section-name .line{display:inline}
+.site-sections .schedule .direction{display:none}
+.site-sections .units-title{--accent:#802e50;--tint:#f1dfe6;list-style:none;margin-left:auto;color:#64223e}
+.site-sections .units-title::-webkit-details-marker{display:none}
+.site-sections .unit-archive[open]>.units-title,.site-sections .unit-archive.is-current>.units-title{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent),0 5px 16px #5233360c}
+.site-sections .unit-archive.is-current>.units-title:after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--accent)}
+.site-sections .section-link[aria-current]:after{height:4px}
+.site-sections .unit-arrow{position:absolute;right:20px;top:calc(50% - 11px);width:22px;height:22px;color:var(--accent)}
+.site-sections .unit-archive[open] .unit-arrow{transform:rotate(180deg)}
+.site-sections .unit-names{position:absolute;right:61px;top:50%;transform:translateY(-50%);font:italic 21px Georgia,serif;color:#853c55}
+.site-sections .unit-names i{padding:0 .25em;color:#b48591}
+.site-sections .unit-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--unit-gap);margin-top:10px}
+.site-sections .unit-panel .vk-hub .section-name{font-size:clamp(25px,2.8vw,32px)}
+.site-sections .unit-panel .vk-hub{padding:11px 16px;gap:7px}
+.site-sections .unit-panel .vk-hub .portraits{max-width:224px}
+@media(max-width:940px){
+ .site-sections .unit-names{font-size:18px;right:49px}
+ .site-sections .unit-arrow{right:14px}
+ .site-sections .section-link{height:82px;padding:12px 16px}
+ .site-sections .unit-panel .vk-hub{padding:11px}
+}
+@media(max-width:760px){
+ .site-sections{--unit-gap:8px;width:calc(100% - 22px);margin-top:12px}
+ .site-sections .section-link{height:78px;padding:10px 12px;gap:4px}
+ .site-sections .unit-names{font-size:16px;right:42px}
+ .site-sections .unit-panel{margin-top:8px}
+ .site-sections .unit-arrow{right:10px;width:19px}
+ .site-sections .section-link .section-name{font-size:20px}
+ .site-sections .eyebrow{font-size:10px}
+}
+@media(max-width:640px){
+ .site-sections{--unit-gap:6px;width:calc(100% - 18px);margin-top:9px}
+ .site-sections .section-link{height:72px;padding:10px 12px;gap:3px;border-radius:12px}
+ .site-sections .section-link .eyebrow{display:none}
+ .site-sections .section-link .section-name{display:flex;flex-direction:column;gap:3px;font-size:21px}
+ .site-sections .schedule .section-name .line:first-child{font:600 13px/17px "Microsoft YaHei",sans-serif}
+ .site-sections .unit-names{position:static;transform:none;order:-1;font-size:15px;line-height:17px}
+ .site-sections .unit-names i{padding:0 1px}
+ .site-sections .unit-panel{margin-top:6px}
+ .site-sections .unit-panel .vk-hub{padding:9px 6px 6px;gap:8px}
+ .site-sections .unit-panel .vk-hub .section-name{font-size:clamp(21px,5.45vw,29px)}
+}
+@media(max-width:355px){
+ .site-sections .section-link{padding-inline:9px}
+ .site-sections .unit-names{font-size:14px}
+ .site-sections .unit-panel .vk-hub .section-name{font-size:20px}
+ .site-sections .unit-arrow{right:7px}
+}
+.site-sections .unit-panel{position:relative;background:#ede2de;border:1px solid #dac7c5;border-radius:19px;padding:7px;gap:8px}
+.site-sections .unit-panel::before{content:"";position:absolute;right:calc(25% - 7px);top:-6px;width:10px;height:10px;transform:rotate(45deg);background:inherit;border-left:1px solid #dac7c5;border-top:1px solid #dac7c5}
+@media(max-width:640px){.site-sections .unit-panel{padding:3px;gap:4px;border-radius:14px;margin-top:8px}.site-sections .unit-panel:before{top:-5px;width:7px;height:7px}}
 </style></head><body class="adam-page" id="top"><nav class="site-sections" aria-label="网站主分类">
-  <a class="section-link schedule" id="back" href="./?v=voice33">
+  <a class="section-link schedule" id="back" href="./?v=units34">
     <span class="eyebrow" aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m4 0h3M7 17h3"/></svg>SCHEDULE<span class="direction">→</span></span>
     <span class="section-name"><span class="line"><span class="jp">日服</span> 与 <span class="cn">国服</span></span> <span class="line">档期对照</span></span>
   </a>
- <div class="vk-hub">
-  <a class="vk-home" id="vk-library" href="valkyrie.html?v=voice33" aria-label="Valkyrie，进入剧情"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1 15 8 22 11 15 14 12 23 9 14 2 11 9 8Z"/><path d="m12 7 1.6 4L12 15l-1.6-4Z" fill="currentColor"/></svg><span class="section-name">Valkyrie</span></a>
+ <details class="unit-archive is-current" open>
+  <summary class="section-link units-title">
+    <span class="eyebrow" aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>UNIT ARCHIVE</span>
+    <span class="section-name">组合档案</span>
+    <span class="unit-names" aria-hidden="true">Valkyrie <i>·</i> Adam</span>
+    <svg class="unit-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg>
+  </summary>
+  <div class="unit-panel" role="group" aria-label="组合档案">
+<div class="vk-hub">
+  <a class="vk-home" id="vk-library" href="valkyrie.html?v=units34" aria-label="Valkyrie，进入剧情"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1 15 8 22 11 15 14 12 23 9 14 2 11 9 8Z"/><path d="m12 7 1.6 4L12 15l-1.6-4Z" fill="currentColor"/></svg><span class="section-name">Valkyrie</span></a>
   <span class="portraits" aria-hidden="true"><img src="art/90180-evolution.png" alt=""><img src="art/97005_evolution.webp" alt=""></span>
-  <div class="vk-sub" role="group" aria-label="Valkyrie 分类"><a href="valkyrie.html?v=voice33"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg>剧情</a><a href="voices.html?v=voice33"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4m4-9v14m5-17v20m5-16v12m4-8v4"/></svg>语音</a><a href="cards.html?v=voice33"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 18 5-5 3 3 5-6 5 6"/></svg>卡面</a></div>
+  <div class="vk-sub" role="group" aria-label="Valkyrie 分类"><a href="valkyrie.html?v=units34"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg>剧情</a><a href="voices.html?v=units34"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4m4-9v14m5-17v20m5-16v12m4-8v4"/></svg>语音</a><a href="cards.html?v=units34"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 18 5-5 3 3 5-6 5 6"/></svg>卡面</a></div>
  </div>
  <div class="vk-hub adam-hub is-open">
-  <a class="vk-home" id="adam-library" href="adam.html?v=voice33" aria-label="Adam，进入剧情"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1 15 8 22 11 15 14 12 23 9 14 2 11 9 8Z"/><path d="m12 7 1.6 4L12 15l-1.6-4Z" fill="currentColor"/></svg><span class="section-name">Adam</span></a>
+  <a class="vk-home" id="adam-library" href="adam.html?v=units34" aria-label="Adam，进入剧情"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1 15 8 22 11 15 14 12 23 9 14 2 11 9 8Z"/><path d="m12 7 1.6 4L12 15l-1.6-4Z" fill="currentColor"/></svg><span class="section-name">Adam</span></a>
   <span class="portraits" aria-hidden="true"><img src="adam-art/g1026378-after.png" alt=""><img src="adam-art/4740-after.png" alt=""></span>
-  <div class="vk-sub" role="group" aria-label="Adam 分类"><a href="adam.html?v=voice33"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg>剧情</a><a href="adam-voices.html?v=voice33"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4m4-9v14m5-17v20m5-16v12m4-8v4"/></svg>语音</a><a aria-current="page" href="adam-cards.html?v=voice33"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 18 5-5 3 3 5-6 5 6"/></svg>卡面</a></div>
+  <div class="vk-sub" role="group" aria-label="Adam 分类"><a href="adam.html?v=units34"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg>剧情</a><a href="adam-voices.html?v=units34"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4m4-9v14m5-17v20m5-16v12m4-8v4"/></svg>语音</a><a aria-current="page" href="adam-cards.html?v=units34"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 18 5-5 3 3 5-6 5 6"/></svg>卡面</a></div>
  </div>
+  </div>
+ </details>
 </nav><script>try{const last=new URL(sessionStorage.getItem('vk-back'));if(last.origin===location.origin&&[new URL('./',location.href).pathname,new URL('index.html',location.href).pathname].includes(last.pathname))document.getElementById('back').href=last.href}catch{}</script><main class="album">
 <header class="album-title"><div><div class="sup">ADAM　 /　 CARD ARCHIVE</div><h1>Adam 卡面图鉴</h1></div><div class="total">134 张卡　·　268 幅卡面</div></header>
 <section class="filters" aria-label="筛选卡面">
@@ -265,7 +332,7 @@ function dateText(c){
  return c.dateRef?'<a href="'+esc(c.dateRef)+'" target="_blank" rel="noopener" title="查看日期出处">'+date+' ↗</a>':date
 }
 function cardHTML(c){
- const link=c.entry?'<a href="./?v=voice33&entry='+encodeURIComponent(c.entry)+'">'+esc(c.event)+' ↗</a>':esc(c.event);
+ const link=c.entry?'<a href="./?v=units34&entry='+encodeURIComponent(c.entry)+'">'+esc(c.event)+' ↗</a>':esc(c.event);
  return '<article class="card '+(c.who?'mika':'shu')+'" id="card-'+c.id+'" data-card="'+c.id+'"><div class="card-head"><div><span class="who">'+names[c.who]+'</span>　偶像梦幻祭'+c.game+(c.cn?'<span class="cn-flag">国服原创</span>':'')+'</div><span class="stars" aria-label="'+c.star+'星">'+stars(c)+'</span></div>'+
  '<h3><a href="#card-'+c.id+'" data-side="0">'+esc(c.name)+'</a>'+(c.alt?'<span class="alt">暂译</span>':'')+'</h3>'+
  '<div class="subtitle" lang="ja">'+esc(c.jp||'')+'</div><div class="pair">'+states.map((st,i)=>'<div class="side"><button class="tile" data-side="'+i+'" aria-label="查看'+esc(c.name)+' '+st+'大图"><span class="mat"><img decoding="async" alt="'+esc(c.name)+' · '+st+'"></span><span class="captions"><span>'+st+' ↗</span><span>'+c.sizes[i].join(' × ')+(c.sizes[i][1]<700?' · 小图':'')+'</span></span></button>'+saveLink(c,i)+'</div>').join('')+'</div>'+
