@@ -70,7 +70,7 @@ body.reading{overflow:hidden}#reader{background:#fffbf6;padding:0;border:none;co
 
 #d-appear{font-size:14px;line-height:1.7;background:#f7eee6;border-radius:8px;padding:9px 12px;color:#73374b;margin:8px 0 10px}#d-jump[hidden],#d-appear[hidden]{display:none}
 #d-words .stage.focused{background:#ffefc9}
-</style><script defer src="music/player.js?v=vkline28"></script>
+</style><script defer src="music/player.js?v=vkart29"></script>
 <style>.site-sections{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px}
 .site-sections .voices{--accent:#514884;--tint:#e4def2;color:#514884}
 .site-sections .section-name{font-size:clamp(19px,2.18vw,28px)}
@@ -82,21 +82,39 @@ body.reading{overflow:hidden}#reader{background:#fffbf6;padding:0;border:none;co
 @media(max-width:780px){.site-sections .section-name .line{display:block;white-space:nowrap}.site-sections .section-name{white-space:normal;font-size:clamp(14px,4vw,20px);line-height:1.38}.site-sections .direction{display:none}.site-sections .eyebrow{letter-spacing:.06em;font-size:10px;gap:4px}.site-sections .eyebrow svg{width:14px;height:14px}.site-sections .section-link{padding:12px 7px 14px;gap:6px;min-height:0}.site-sections{padding-top:12px;width:calc(100% - 16px)}}
 @media(max-width:390px){.site-sections .eyebrow svg{display:none}.site-sections .section-name{font-size:clamp(12px,3.65vw,14px)}}
 .when{font-size:13px;color:#80536a;margin:4px 0 8px}.guide a{display:block;margin:3px 0}.guide{margin:12px 0;overflow-wrap:anywhere}</style>
-<style>#d-listen:not([hidden]){display:inline-block;margin:4px 16px 10px 0;font-size:14px;color:#742442;font-weight:600}#d-listen[hidden]{display:none}</style><style>#reader .hearLine,#reader .lineTools button{margin:5px 0 5px 8px;padding:5px 11px;font-family:inherit;line-height:1.5;font-size:14px;border-radius:9px;cursor:pointer;white-space:nowrap;border:1px solid #dbcabb}#reader .hearLine{color:white;background:#762e54;border-color:#762e54}#reader .hearLine[aria-pressed=true]{background:#a9284e}#reader .lineTools button{background:#fff9f1;color:#73274b}#reader .lineSound{display:block;overflow:hidden;height:0;pointer-events:none}#reader .lineSound.expanded{height:auto;pointer-events:auto}#reader .lineSound iframe{display:block;width:100%;aspect-ratio:16/9;max-width:480px;border:0}#reader .speech p{min-width:0}</style></head><body>
+<style>#d-listen:not([hidden]){display:inline-block;margin:4px 16px 10px 0;font-size:14px;color:#742442;font-weight:600}#d-listen[hidden]{display:none}</style><style>#reader .hearLine,#reader .lineTools button{margin:5px 0 5px 8px;padding:5px 11px;font-family:inherit;line-height:1.5;font-size:14px;border-radius:9px;cursor:pointer;white-space:nowrap;border:1px solid #dbcabb}#reader .hearLine{color:white;background:#762e54;border-color:#762e54}#reader .hearLine[aria-pressed=true]{background:#a9284e}#reader .lineTools button{background:#fff9f1;color:#73274b}#reader .lineSound{display:block;overflow:hidden;height:0;pointer-events:none}#reader .lineSound.expanded{height:auto;pointer-events:auto}#reader .lineSound iframe{display:block;width:100%;aspect-ratio:16/9;max-width:480px;border:0}#reader .speech p{min-width:0}</style><style>.site-sections{grid-template-columns:repeat(2,minmax(0,1fr))!important;width:min(1180px,calc(100% - 32px));gap:14px;padding-top:22px;align-items:stretch}
+.site-sections .section-link{border-radius:15px;flex-direction:column;padding:20px 24px;gap:8px}
+.site-sections .section-name{font:600 clamp(22px,2.85vw,35px)/1.22 Georgia,"Songti SC",serif;letter-spacing:0}
+.site-sections .section-name .line{display:inline}
+.vk-hub{position:relative;overflow:hidden;isolation:isolate;border-radius:15px;border:1px solid #dcc8be;background:linear-gradient(115deg,#fffdf8 27%,#f3dce2 85%);box-shadow:0 3px 12px #57361909;display:flex;flex-direction:column;justify-content:center;padding:15px 20px 13px;gap:9px;min-width:0}
+.vk-hub.is-open{border-color:#8c3958;box-shadow:inset 0 0 0 1px #8c3958}
+.vk-hub .vk-home{display:flex;align-items:center;gap:10px;color:#762645;width:max-content;max-width:100%;text-decoration:none}
+.vk-home .section-name{font-style:italic;font-weight:500;font-size:clamp(28px,3.15vw,39px);line-height:1.1}
+.vk-home svg{width:23px;height:23px;flex:none}
+.vk-hub .portraits{display:block;position:absolute;right:0;top:0;width:43%;height:100%;opacity:.94}
+.vk-hub .portraits img{height:134%;width:auto;max-width:none;right:-29%;top:0;position:absolute}
+.vk-hub .portraits img+img{right:5%}
+.vk-sub{display:flex;width:min(76%,325px);gap:5px}
+.vk-sub a{font:600 15px/1.3 "Microsoft YaHei",sans-serif;display:flex;align-items:center;justify-content:center;gap:5px;flex:1;min-height:36px;padding:5px 4px;color:#76314f;text-decoration:none;background:#fffaf4ef;border:1px solid #dfc9c7;border-radius:9px;white-space:nowrap}
+.vk-sub svg{width:16px;height:16px}
+.vk-sub a[aria-current=page]{background:#81294b;color:#fff;border-color:#81294b}
+.vk-sub a:hover{border-color:#782847;box-shadow:0 1px 5px #72204625}
+.vk-hub a:focus-visible{outline:3px solid #aa446a;outline-offset:2px}
+@media(max-width:940px){.vk-hub .portraits{opacity:.55;width:42%}.vk-hub .portraits img{right:-59%;height:119%}.vk-hub .portraits img+img{right:-5%}.vk-sub{width:85%}.site-sections .section-link{padding:16px}.vk-hub{padding:12px 13px}.site-sections .section-name .line{display:block}}
+@media(max-width:690px){.site-sections{width:calc(100% - 20px);gap:7px;padding-top:12px;grid-template-columns:.93fr 1.07fr!important}.site-sections .section-link{padding:12px 10px;gap:6px;border-radius:12px}.vk-hub{padding:10px 7px;gap:8px;border-radius:12px}.vk-sub{width:100%;gap:4px}.vk-sub a{min-height:34px;font-size:13px;padding:4px 0;border-radius:7px}.vk-sub svg,.vk-hub .portraits,.site-sections .direction{display:none}.vk-home .section-name{font-size:clamp(22px,6vw,30px)}.site-sections .vk-home{gap:5px;align-self:center}.vk-home svg{width:18px;height:18px}.site-sections .schedule .section-name{font-size:clamp(16px,4.7vw,23px)}.site-sections .eyebrow{font-size:10px}.site-sections .eyebrow svg{width:14px;height:14px}}
+.vk-page-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0}
+</style></head><body>
 <nav class="site-sections" aria-label="网站主分类">
-  <a class="section-link schedule" id="back" href="./?v=vkline28">
+  <a class="section-link schedule" id="back" href="./?v=vkart29">
     <span class="eyebrow" aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m4 0h3M7 17h3"/></svg>SCHEDULE<span class="direction">→</span></span>
     <span class="section-name"><span class="line"><span class="jp">日服</span> 与 <span class="cn">国服</span></span> <span class="line">档期对照</span></span>
   </a>
-  <a class="section-link stories" id="vk-library" href="valkyrie.html?v=vkline28" aria-current="page">
-    <span class="eyebrow" aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg>STORIES<span class="direction">→</span></span>
-    <h1 class="section-name"><span class="line">Valkyrie</span> <span class="line">剧情</span></h1><span class="portraits" aria-hidden="true"><img src="art/90180-evolution.png" alt=""><img src="art/97005_evolution.webp" alt=""></span>
-  </a>
-  <a class="section-link voices" href="voices.html?v=vkline28">
-    <span class="eyebrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10v4m4-9v14m5-17v20m5-16v12m4-8v4"/></svg>VOICES<span class="direction">→</span></span>
-    <span class="section-name"><span class="line">Valkyrie</span> <span class="line">语音</span></span>
-  </a>
-</nav>
+ <div class="vk-hub is-open">
+  <a class="vk-home" id="vk-library" href="valkyrie.html?v=vkart29" aria-label="Valkyrie，进入剧情"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1 15 8 22 11 15 14 12 23 9 14 2 11 9 8Z"/><path d="m12 7 1.6 4L12 15l-1.6-4Z" fill="currentColor"/></svg><span class="section-name">Valkyrie</span></a>
+  <span class="portraits" aria-hidden="true"><img src="art/90180-evolution.png" alt=""><img src="art/97005_evolution.webp" alt=""></span>
+  <div class="vk-sub" role="group" aria-label="Valkyrie 分类"><a href="valkyrie.html?v=vkart29" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg>剧情</a><a href="voices.html?v=vkart29"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4m4-9v14m5-17v20m5-16v12m4-8v4"/></svg>语音</a><a href="cards.html?v=vkart29"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 18 5-5 3 3 5-6 5 6"/></svg>卡面</a></div>
+ </div>
+</nav><h1 class="vk-page-title">Valkyrie 剧情</h1>
 <main id="top">
 <section class="filters" aria-label="剧情筛选">
 <nav class="editions" aria-label="按游戏分册">
@@ -317,7 +335,7 @@ function showText(id){
   return '<div class="speech '+category+(hit?' hit':'')+'"><span class="voice">'+esc(n==='未辨认'?'说话人待核':n)+'</span><p>'+esc(line)+'</p></div>'
  }).join('');
  el('d-listen').hidden=!voicedChapters.has(id);
- el('d-listen').href='voices.html?v=vkline28&library=story&chapter='+encodeURIComponent(id);
+ el('d-listen').href='voices.html?v=vkart29&library=story&chapter='+encodeURIComponent(id);
  el('d-source').href=t.source;el('d-note').textContent=p.period+' · '+p.basis+'　｜　'+t.lines.length+' 条 · '+(/^t-(R_|BV19b|BV1HC|BV1uQ)/.test(id)?'按录屏中文字幕转写，日文姓名栏已对照中文角色名。':'按国服录屏画面转写。')+'可能有错字、漏句或说话人误识。';
  const title=b.title+' · '+t.label;
  const txt=[title,editionName(b)+' / '+b.era+' / '+b.kind,...(hint?[hint]:[]),el('d-cast').textContent,el('d-note').textContent,'',...t.lines.map(([n,x])=>n==='场景'?'【'+x+'】':n+'：'+x),'','转写出处　'+t.source].join('\r\n\r\n');
