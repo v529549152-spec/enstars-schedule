@@ -217,7 +217,20 @@ function paint(){
  for(const id of ['quick','toggle'])button(id,on?'pause':'play',on?'暂停':'播放');
  buttons.forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));
 }
+let voiceActive=false,wasPlaying=false;
+window.addEventListener('vk:voice-start',()=>{
+ if(!voiceActive)wasPlaying=!audio.paused&&!audio.ended;
+ voiceActive=true;
+ pause()
+});
+window.addEventListener('vk:voice-stop',()=>{
+ if(!voiceActive)return;
+ voiceActive=false;
+ if(wasPlaying)play();
+ wasPlaying=false
+});
 async function play(){
+ if(voiceActive)return;
  const turn=++generation;
  if(failed)audio.load();
  intent=true;blocked=false;failed=false;
@@ -268,6 +281,7 @@ get('prev').onclick=()=>advance(-1);
 get('quick').onclick=get('toggle').onclick=()=>audio.paused?play():pause();
 get('open').onclick=()=>{if(blocked||failed)play();openPanel()};
 function firstGesture(event){
+ if(voiceActive||event.target.closest?.(".hear"))return;
  if(!blocked||!intent||event.composedPath().includes(host)||!event.isTrusted)return;
  if(event.type==='keydown'&&event.key!=='Enter'&&event.key!==' ')return;
  play();
