@@ -70,7 +70,7 @@ body.reading{overflow:hidden}#reader{background:#fffbf6;padding:0;border:none;co
 
 #d-appear{font-size:14px;line-height:1.7;background:#f7eee6;border-radius:8px;padding:9px 12px;color:#73374b;margin:8px 0 10px}#d-jump[hidden],#d-appear[hidden]{display:none}
 #d-words .stage.focused{background:#ffefc9}
-</style><script defer src="music/player.js?v=vkstory05"></script>
+</style><script defer src="music/player.js?v=vksound26"></script>
 <style>.site-sections{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px}
 .site-sections .voices{--accent:#514884;--tint:#e4def2;color:#514884}
 .site-sections .section-name{font-size:clamp(19px,2.18vw,28px)}
@@ -84,15 +84,15 @@ body.reading{overflow:hidden}#reader{background:#fffbf6;padding:0;border:none;co
 .when{font-size:13px;color:#80536a;margin:4px 0 8px}.guide a{display:block;margin:3px 0}.guide{margin:12px 0;overflow-wrap:anywhere}</style>
 <style>#d-listen:not([hidden]){display:inline-block;margin:4px 16px 10px 0;font-size:14px;color:#742442;font-weight:600}#d-listen[hidden]{display:none}</style></head><body>
 <nav class="site-sections" aria-label="网站主分类">
-  <a class="section-link schedule" id="back" href="./?v=vkstory05">
+  <a class="section-link schedule" id="back" href="./?v=vksound26">
     <span class="eyebrow" aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m4 0h3M7 17h3"/></svg>SCHEDULE<span class="direction">→</span></span>
     <span class="section-name"><span class="line"><span class="jp">日服</span> 与 <span class="cn">国服</span></span> <span class="line">档期对照</span></span>
   </a>
-  <a class="section-link stories" id="vk-library" href="valkyrie.html?v=vkstory05" aria-current="page">
+  <a class="section-link stories" id="vk-library" href="valkyrie.html?v=vksound26" aria-current="page">
     <span class="eyebrow" aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg>STORIES<span class="direction">→</span></span>
     <h1 class="section-name"><span class="line">Valkyrie</span> <span class="line">剧情</span></h1><span class="portraits" aria-hidden="true"><img src="art/90180-evolution.png" alt=""><img src="art/97005_evolution.webp" alt=""></span>
   </a>
-  <a class="section-link voices" href="voices.html?v=vkstory05">
+  <a class="section-link voices" href="voices.html?v=vksound26">
     <span class="eyebrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10v4m4-9v14m5-17v20m5-16v12m4-8v4"/></svg>VOICES<span class="direction">→</span></span>
     <span class="section-name"><span class="line">Valkyrie</span> <span class="line">语音</span></span>
   </a>
@@ -122,7 +122,7 @@ body.reading{overflow:hidden}#reader{background:#fffbf6;padding:0;border:none;co
   <div id="reader-body" tabindex="0">
    <div class="reader-text">
     <h2 id="d-title"></h2><h3 id="d-label"></h3><p id="d-appear" hidden></p><p id="d-cast"></p><p id="d-note"></p>
-    <a id="d-listen" hidden>剧情原声与台词定位 ↗</a><a id="d-save" download>保存本段 TXT</a><div id="d-words"></div>
+    <a id="d-listen" hidden>剧情语音与出处 ↗</a><a id="d-save" download>保存本段 TXT</a><div id="d-words"></div>
     <details id="d-meta"><summary>查看转写出处</summary><a id="d-source" rel="noopener" target="_blank">原录屏 ↗</a></details>
    </div>
   </div>
@@ -247,7 +247,7 @@ function showText(id){
   return '<div class="speech '+category+(hit?' hit':'')+'"><span class="voice">'+esc(n==='未辨认'?'说话人待核':n)+'</span><p>'+esc(line)+'</p></div>'
  }).join('');
  el('d-listen').hidden=!voicedChapters.has(id);
- el('d-listen').href='voices.html?v=vkstory05&library=story&chapter='+encodeURIComponent(id);
+ el('d-listen').href='voices.html?v=vksound26&library=story&chapter='+encodeURIComponent(id);
  el('d-source').href=t.source;el('d-note').textContent=p.period+' · '+p.basis+'　｜　'+t.lines.length+' 条 · '+(/^t-(R_|BV19b|BV1HC|BV1uQ)/.test(id)?'按录屏中文字幕转写，日文姓名栏已对照中文角色名。':'按国服录屏画面转写。')+'可能有错字、漏句或说话人误识。';
  const title=b.title+' · '+t.label;
  const txt=[title,editionName(b)+' / '+b.era+' / '+b.kind,...(hint?[hint]:[]),el('d-cast').textContent,el('d-note').textContent,'',...t.lines.map(([n,x])=>n==='场景'?'【'+x+'】':n+'：'+x),'','转写出处　'+t.source].join('\r\n\r\n');
