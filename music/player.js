@@ -2,6 +2,11 @@
 'use strict';
 const tracks = [
   {
+    "artist": "大須賀純",
+    "title": "夢見るアーキテクチャ",
+    "src": "music/2b02020876aff6ab.mp3"
+  },
+  {
     "artist": "Valkyrie",
     "title": "Eternal Weaving",
     "src": "music/3c57bc9611a96b63.mp3"
@@ -20,11 +25,6 @@ const tracks = [
     "artist": "Valkyrie",
     "title": "迷宮電子回廊",
     "src": "music/9c2c9b0faa681fb2.mp3"
-  },
-  {
-    "artist": "大須賀純",
-    "title": "夢見るアーキテクチャ",
-    "src": "music/2b02020876aff6ab.mp3"
   },
   {
     "artist": "大須賀純",
@@ -138,21 +138,26 @@ function read(storage){
 function write(storage,data){
  try{window[storage].setItem(key,JSON.stringify(data))}catch{}
 }
-const prefs=read('localStorage'),resume=read('sessionStorage');
+const prefs=read('localStorage'),previous=read('sessionStorage');
+const playlistVersion='first05-shuffle';
+const resume=previous.version===playlistVersion && Date.now()-previous.at<30000 ? previous : {};
 const modes=['列表循环','单曲循环','随机播放'];
 const audio=new Audio();
 audio.preload='metadata';
 let index=Math.max(0,tracks.findIndex(t=>t.src===resume.src));
-let mode=modes.includes(prefs.mode)?prefs.mode:modes[0];
+function readMode(p){
+ return modes.includes(p.mode)&&(p.version===playlistVersion||p.mode!==modes[0])?p.mode:modes[2]
+}
+let mode=readMode(prefs);
 let volume=Number.isFinite(prefs.volume)?Math.min(100,Math.max(0,prefs.volume)):30;
 let muted=prefs.muted===true;
 let blocked=false, failed=false, intent=false, generation=0, restoreTime=0, restoredAt=0;
 get('auto').checked=prefs.auto!==false;
 function save(){
- write('localStorage',{volume,muted,mode,auto:get('auto').checked});
+ write('localStorage',{version:playlistVersion,volume,muted,mode,auto:get('auto').checked});
 }
 function remember(){
- write('sessionStorage',{src:tracks[index].src,time:restoreTime||audio.currentTime||0,playing:intent,at:Date.now()});
+ write('sessionStorage',{version:playlistVersion,src:tracks[index].src,time:restoreTime||audio.currentTime||0,playing:intent,at:Date.now()});
 }
 let context,gain;
 function mobileGain(){
@@ -293,7 +298,7 @@ window.addEventListener('pageshow',event=>{
  if(!event.persisted)return;
  const r=read('sessionStorage'),p=read('localStorage');
  if(Number.isFinite(p.volume))volume=p.volume;
- muted=!!p.muted;mode=modes.includes(p.mode)?p.mode:modes[0];
+ muted=!!p.muted;mode=readMode(p);
  get('mode').textContent=mode;get('auto').checked=p.auto!==false;showVolume();
  select(Math.max(0,tracks.findIndex(t=>t.src===r.src)),!!r.playing,r.time)
 });
